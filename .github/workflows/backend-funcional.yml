@@ -2,9 +2,9 @@ name: Backend funcional
 on:
   push:
     branches: [main]
-    paths: ['backend-funcional/**']
+    paths: ['backend-funcional/**', '.github/workflows/backend-funcional.yml']
   pull_request:
-    paths: ['backend-funcional/**']
+    paths: ['backend-funcional/**', '.github/workflows/backend-funcional.yml']
 jobs:
   test:
     runs-on: ubuntu-latest
