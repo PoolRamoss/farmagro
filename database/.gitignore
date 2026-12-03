@@ -1,0 +1,9 @@
+# Variables de entorno con credenciales reales — nunca commitear
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

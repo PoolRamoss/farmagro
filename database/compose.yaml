@@ -1,0 +1,75 @@
+# FARMAGRO -- databases for local development (SQL Server 2022 + MongoDB 7).
+# Usage: cp .env.example .env  (set the passwords)  &&  docker compose up -d
+# The *-init services load the sample data once and exit.
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: farmagro-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQL_ADMIN_PASSWORD:?Set SQL_ADMIN_PASSWORD in .env}
+      MSSQL_PID: Express
+    ports:
+      - "127.0.0.1:${SQL_HOST_PORT:-1433}:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  sqlserver-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: farmagro-sqlserver-init
+    user: root
+    environment:
+      SQL_HOST: sqlserver
+      SQL_ADMIN_PASSWORD: ${SQL_ADMIN_PASSWORD:?Set SQL_ADMIN_PASSWORD in .env}
+    volumes:
+      - ./sqlserver:/seed:ro
+      - ./scripts:/scripts:ro
+    entrypoint: ["/bin/sh", "/scripts/init-sqlserver.sh"]
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    restart: "no"
+
+  mongodb:
+    image: mongo:7.0
+    container_name: farmagro-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ADMIN_USER:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ADMIN_PASSWORD:?Set MONGO_ADMIN_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MONGO_HOST_PORT:-27017}:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin | grep -q 1"]
+      interval: 10s
+      timeout: 8s
+      retries: 20
+      start_period: 20s
+
+  mongodb-init:
+    image: mongo:7.0
+    container_name: farmagro-mongodb-init
+    environment:
+      MONGO_HOST: mongodb
+      MONGO_ADMIN_USER: ${MONGO_ADMIN_USER:-root}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD:?Set MONGO_ADMIN_PASSWORD in .env}
+    volumes:
+      - ./mongodb:/seed:ro
+      - ./scripts:/scripts:ro
+    entrypoint: ["/bin/sh", "/scripts/init-mongodb.sh"]
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  sqlserver-data:
+  mongodb-data:
