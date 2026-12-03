@@ -2,9 +2,9 @@ name: Frontend web
 on:
   push:
     branches: [main]
-    paths: ['web-frontend/**']
+    paths: ['web-frontend/**', '.github/workflows/web-frontend.yml']
   pull_request:
-    paths: ['web-frontend/**']
+    paths: ['web-frontend/**', '.github/workflows/web-frontend.yml']
 jobs:
   check:
     runs-on: ubuntu-latest
