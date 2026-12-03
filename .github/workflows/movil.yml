@@ -2,9 +2,9 @@ name: App móvil
 on:
   push:
     branches: [main]
-    paths: ['movil/**']
+    paths: ['movil/**', '.github/workflows/movil.yml']
   pull_request:
-    paths: ['movil/**']
+    paths: ['movil/**', '.github/workflows/movil.yml']
 jobs:
   check:
     runs-on: ubuntu-latest
