@@ -1,5 +1,7 @@
 # 🌱 FARMAGRO
 
+![Backend funcional](https://github.com/PoolRamoss/farmagro/actions/workflows/backend-funcional.yml/badge.svg) ![Backend analítico](https://github.com/PoolRamoss/farmagro/actions/workflows/backend-analitico.yml/badge.svg) ![Frontend web](https://github.com/PoolRamoss/farmagro/actions/workflows/web-frontend.yml/badge.svg) ![App móvil](https://github.com/PoolRamoss/farmagro/actions/workflows/movil.yml/badge.svg)
+
 Sistema web de gestión para un negocio de **agroquímicos**: catálogo y tienda en línea para clientes, y un panel administrativo para controlar productos con sus lotes y vencimientos, proveedores, compras, ventas, entregas e indicadores de negocio. Incluye además una app móvil con navegación por rol.
 
 > **Proyecto en equipo.** FARMAGRO se desarrolló de forma colaborativa. Este repositorio es una copia de portafolio del trabajo conjunto, con credenciales y datos reales reemplazados por valores de ejemplo. Ver [Mi participación](#mi-participación) y [Créditos](#créditos).
