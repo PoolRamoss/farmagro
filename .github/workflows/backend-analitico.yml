@@ -2,9 +2,9 @@ name: Backend analítico
 on:
   push:
     branches: [main]
-    paths: ['backend-analitico/**']
+    paths: ['backend-analitico/**', '.github/workflows/backend-analitico.yml']
   pull_request:
-    paths: ['backend-analitico/**']
+    paths: ['backend-analitico/**', '.github/workflows/backend-analitico.yml']
 jobs:
   test:
     runs-on: ubuntu-latest
