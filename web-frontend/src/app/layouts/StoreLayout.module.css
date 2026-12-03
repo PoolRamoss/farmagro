@@ -1,0 +1,358 @@
+/* ── Layout shell ───────────────────────────────────────────── */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* ── Announcement bar ───────────────────────────────────────── */
+.announcement {
+  background: var(--agro-soil);
+  color: var(--agro-paper);
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcementInner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.057em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.announcementDivider {
+  color: var(--agro-sprout);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--agro-paper);
+  border-bottom: 1px solid var(--color-border);
+  height: 68px;
+  display: flex;
+  align-items: center;
+}
+
+.headerInner {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+/* ── Logo ───────────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-decoration: none;
+  flex-shrink: 0;
+  color: var(--agro-forest);
+}
+
+.logoMark {
+  width: 32px;
+  height: 32px;
+  color: var(--agro-forest);
+  flex-shrink: 0;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logoName {
+  font-family: var(--font-label);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--agro-charcoal);
+}
+
+.logoTagline {
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--agro-graphite);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ── Navigation ─────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: 1;
+  justify-content: center;
+}
+
+.navLink {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.057em;
+  color: var(--agro-slate);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-sm);
+  transition: color 0.15s;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--agro-forest);
+}
+
+/* Menu button: only shown when the section links fold (see Responsive). */
+.menuButton {
+  display: none;
+  margin-left: auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--agro-charcoal);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  color: var(--agro-forest);
+}
+
+/* ── Acciones ───────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+/* Cart */
+.btnCart {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--agro-charcoal);
+  padding: var(--sp-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s;
+}
+
+.btnCart:hover {
+  color: var(--agro-forest);
+}
+
+.cartBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--agro-harvest);
+  color: var(--agro-soil);
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* Sign-in button — outlined */
+.btnLogin {
+  composes: buttonSecondary from '../../shared/styles/Controls.module.css';
+}
+
+
+/* Active session group */
+.sessionGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.btnSession {
+  composes: buttonPrimary from '../../shared/styles/Controls.module.css';
+}
+
+
+.btnLogout {
+  composes: buttonGhost from '../../shared/styles/Controls.module.css';
+}
+
+
+/* ── Main ───────────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.footer {
+  background: var(--agro-soil);
+  color: var(--agro-paper);
+  padding: var(--sp-16) 0 0 0;
+  margin-top: auto;
+}
+
+.footerInner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-padding) var(--sp-12);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--sp-16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footerBrand {
+  max-width: 320px;
+}
+
+.footerLogo {
+  font-family: var(--font-label);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--agro-paper);
+  display: block;
+  margin-bottom: var(--sp-4);
+}
+
+.footerTagline {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+}
+
+.footerLinks {
+  display: flex;
+  gap: var(--sp-12);
+}
+
+.footerCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.footerColTitle {
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.057em;
+  color: var(--agro-sprout);
+  margin-bottom: var(--sp-1);
+}
+
+.footerLink {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footerLink:hover {
+  color: var(--agro-paper);
+}
+
+.footerBottom {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--sp-5) var(--page-padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.038em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .menuButton { display: inline-flex; }
+  .navOpen {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--sp-2) var(--page-padding);
+    background: var(--agro-paper);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  }
+  .navOpen .navLink { padding: var(--sp-3) var(--sp-2); }
+  .footerInner { grid-template-columns: 1fr; gap: var(--sp-8); }
+  .footerBottom { flex-direction: column; gap: var(--sp-2); text-align: center; }
+}
+
+.authActions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.btnRegister {
+  composes: buttonPrimary from '../../shared/styles/Controls.module.css';
+}
+
+
+@media (max-width: 600px) {
+  .authActions { gap: var(--sp-1); }
+  .btnLogin, .btnSession { padding: var(--sp-2); font-size: var(--text-xs); }
+}
+
+/* Navigation actions are links styled as buttons */
+.btnCart,
+.btnSession,
+.btnLogin {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+}

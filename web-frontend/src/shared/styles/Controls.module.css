@@ -1,0 +1,81 @@
+/*
+ * Shared interactive controls. Every feature composes these classes
+ * (`composes: buttonPrimary from '.../Controls.module.css'`) so equivalent
+ * buttons and inputs look and behave the same across admin, auth and store.
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--control-padding-y) var(--control-padding-x);
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  font-family: var(--control-font-family);
+  font-size: var(--control-font-size);
+  font-weight: var(--control-font-weight);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+.button:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+.buttonPrimary {
+  composes: button;
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+.buttonPrimary:hover:not(:disabled) { background: var(--color-action-hover); }
+
+.buttonSecondary {
+  composes: button;
+  background: var(--agro-paper);
+  color: var(--color-action);
+  border-color: var(--control-border);
+}
+.buttonSecondary:hover:not(:disabled) { background: var(--color-bg-soft); border-color: var(--color-action); }
+
+.buttonDanger {
+  composes: button;
+  background: var(--agro-paper);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+.buttonDanger:hover:not(:disabled) { background: var(--color-danger-soft); }
+
+.buttonSuccess {
+  composes: button;
+  background: var(--color-success);
+  color: var(--color-on-action);
+}
+.buttonSuccess:hover:not(:disabled) { background: var(--color-success-hover); }
+
+.buttonGhost {
+  composes: button;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+.buttonGhost:hover:not(:disabled) { color: var(--color-action); background: var(--color-bg-soft); }
+
+.buttonSmall { padding: 6px 12px; font-size: var(--text-xs); }
+.buttonBlock { width: 100%; }
+
+.input {
+  width: 100%;
+  padding: var(--control-padding-y) 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--control-bg);
+  color: var(--color-text-main);
+  font-family: var(--control-font-family);
+  font-size: var(--control-font-size);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.input:focus { border-color: var(--color-action-hover); background: var(--agro-paper); }
+.input:focus-visible { outline: var(--focus-ring); outline-offset: 1px; }
+.input[aria-invalid='true'] { border-color: var(--color-danger); }

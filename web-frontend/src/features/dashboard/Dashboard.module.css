@@ -1,0 +1,100 @@
+.page { display: flex; flex-direction: column; gap: 24px; }
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 16px rgba(27,67,50,0.25);
+}
+.welcome { font-size: 22px; font-weight: 800; margin: 0 0 6px; }
+.role    { font-size: 14px; color: #95d5b2; margin: 0; }
+.bannerIcon { font-size: 52px; opacity: 0.7; }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.statCard {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #e0ede6;
+}
+.statIcon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.statValue { font-size: 22px; font-weight: 800; color: #1b2d24; }
+.statLabel { font-size: 12px; color: #8fa89b; margin-top: 2px; }
+
+.sectionTitle { font-size: 16px; font-weight: 700; color: #1b4332; margin: 0; }
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.linkCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1.5px solid #e0ede6;
+  border-radius: 12px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: #1b2d24;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.linkCard:hover {
+  border-color: #2d6a4f;
+  box-shadow: 0 4px 12px rgba(45,106,79,0.15);
+  transform: translateY(-1px);
+}
+.linkIcon  { font-size: 20px; }
+.linkLabel { flex: 1; }
+.linkArrow { color: #8fa89b; font-size: 16px; }
+
+.statsError {
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  margin: 0;
+}
+
+.statsEmpty {
+  background: #f8faf9;
+  border: 1px dashed #b7c9bf;
+  color: #4a5d53;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.retryButton {
+  background: #fff;
+  border: 1px solid #f87171;
+  border-radius: 8px;
+  padding: 4px 10px;
+  margin-left: 8px;
+  cursor: pointer;
+  color: #991b1b;
+  font-weight: 600;
+}

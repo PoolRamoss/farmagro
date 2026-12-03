@@ -1,0 +1,1283 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FARMAGRO analytics API",
+    "version": "2.0.0",
+    "description": "Flask + Pandas analytics backend. Paths are relative to /api/v1/analytics. Response field names are normalized to English in src/features/analytics/services."
+  },
+  "servers": [
+    {
+      "url": "/api/v1/analytics"
+    }
+  ],
+  "paths": {
+    "/persons/doc-type": {
+      "get": {
+        "summary": "Persons by document type",
+        "tags": [
+          "Persons"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/persons/client-retention": {
+      "get": {
+        "summary": "Client retention and churn rates",
+        "tags": [
+          "Persons"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/persons/clients-by-ubigeo": {
+      "get": {
+        "summary": "Clients grouped by ubigeo code",
+        "tags": [
+          "Persons"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/persons/role-distribution": {
+      "get": {
+        "summary": "Persons by role",
+        "tags": [
+          "Persons"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active | inactive | all"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/persons/recent-registrations": {
+      "get": {
+        "summary": "Persons registered in the last N days",
+        "tags": [
+          "Persons"
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/products/toxicity": {
+      "get": {
+        "summary": "Products by toxicity level (key: level)",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/products/license-kpi": {
+      "get": {
+        "summary": "Products requiring license",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/products/by-category": {
+      "get": {
+        "summary": "Products by category",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/products/critical-stock": {
+      "get": {
+        "summary": "Presentations below the stock threshold",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "threshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requires_license",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/products/expiring-lots": {
+      "get": {
+        "summary": "Lots expiring within N days (FEFO traffic light)",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/products/stock-value": {
+      "get": {
+        "summary": "Inventory value at sale price (keys: category, stock_value; older builds: categoria, valor)",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/suppliers/doc-type": {
+      "get": {
+        "summary": "Suppliers by document type",
+        "tags": [
+          "Suppliers"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/suppliers/retention": {
+      "get": {
+        "summary": "Supplier retention rate",
+        "tags": [
+          "Suppliers"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/suppliers/by-category": {
+      "get": {
+        "summary": "Suppliers by product category",
+        "tags": [
+          "Suppliers"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "min_suppliers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/suppliers/recent": {
+      "get": {
+        "summary": "Suppliers registered in the last N days",
+        "tags": [
+          "Suppliers"
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/suppliers/by-ubigeo": {
+      "get": {
+        "summary": "Active suppliers by ubigeo",
+        "tags": [
+          "Suppliers"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/suppliers/top-variety": {
+      "get": {
+        "summary": "Top suppliers by category variety",
+        "tags": [
+          "Suppliers"
+        ],
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/sales/summary": {
+      "get": {
+        "summary": "Sales summary",
+        "tags": [
+          "Sales"
+        ],
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD"
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "payment_method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/sales/by-status": {
+      "get": {
+        "summary": "Sales by status",
+        "tags": [
+          "Sales"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/sales/by-channel": {
+      "get": {
+        "summary": "Sales by channel",
+        "tags": [
+          "Sales"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/sales/by-payment-method": {
+      "get": {
+        "summary": "Sales by payment method",
+        "tags": [
+          "Sales"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/sales/top-products": {
+      "get": {
+        "summary": "Top products by units sold",
+        "tags": [
+          "Sales"
+        ],
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/purchases/summary": {
+      "get": {
+        "summary": "Purchases summary",
+        "tags": [
+          "Purchases"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD"
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/purchases/by-status": {
+      "get": {
+        "summary": "Purchases by status",
+        "tags": [
+          "Purchases"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/purchases/top-suppliers": {
+      "get": {
+        "summary": "Top suppliers by purchase volume",
+        "tags": [
+          "Purchases"
+        ],
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/purchases/top-products": {
+      "get": {
+        "summary": "Top purchased products",
+        "tags": [
+          "Purchases"
+        ],
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/deliveries/summary": {
+      "get": {
+        "summary": "Deliveries summary",
+        "tags": [
+          "Deliveries"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/deliveries/by-status": {
+      "get": {
+        "summary": "Deliveries by status",
+        "tags": [
+          "Deliveries"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/deliveries/by-type": {
+      "get": {
+        "summary": "Deliveries by type",
+        "tags": [
+          "Deliveries"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/deliveries/by-department": {
+      "get": {
+        "summary": "Deliveries by department (key: department; older builds: departament)",
+        "tags": [
+          "Deliveries"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/deliveries/fulfillment": {
+      "get": {
+        "summary": "On-time delivery rate",
+        "tags": [
+          "Deliveries"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/deliveries/late": {
+      "get": {
+        "summary": "Open deliveries past their scheduled date (key: department; older builds: departament)",
+        "tags": [
+          "Deliveries"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    },
+    "/deliveries/value-by-department": {
+      "get": {
+        "summary": "Delivered sales value by department (key: department; older builds: departament)",
+        "tags": [
+          "Deliveries"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Indicator payload (JSON object)"
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Service error"
+          }
+        }
+      }
+    }
+  }
+}

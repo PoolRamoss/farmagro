@@ -1,0 +1,52 @@
+/* Shared form controls used by admin modals and forms. */
+
+.form { display: flex; flex-direction: column; gap: 14px; }
+
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.label { font-size: 12px; font-weight: 600; color: #5a7a6a; }
+.hint { font-size: 11px; color: #6b8a7a; }
+.input { composes: input from './Controls.module.css'; }
+.input[readonly] { background: #f1f5f9; color: #475569; cursor: not-allowed; }
+.textarea { resize: vertical; }
+.errorText { font-size: 11px; color: #b91c1c; }
+
+.formRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.formRowThree { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+.chipGroup { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 6px 14px; border-radius: 20px; border: 1.5px solid #e0ede6;
+  background: #fff; font-size: 12px; font-weight: 600; color: #5a7a6a;
+  cursor: pointer; transition: all 0.15s;
+}
+.chip:hover { border-color: #2d6a4f; color: #2d6a4f; }
+.chip:focus-visible { outline: 2px solid #2d6a4f; outline-offset: 2px; }
+.chipActive { background: #d8f3dc; border-color: #2d6a4f; color: #1b4332; }
+
+.divider {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 700; color: #6b8a7a;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: #e0ede6;
+}
+
+.formError {
+  background: #fee2e2; border: 1px solid #f87171; color: #991b1b;
+  padding: 8px 12px; border-radius: 8px; font-size: 13px;
+}
+
+.callout {
+  background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 10px;
+  padding: 14px 16px; font-size: 13px; color: #1b5e20;
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .formRow,
+  .formRowThree { grid-template-columns: 1fr; }
+}
+
+.checkboxLabel { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #1f2937; cursor: pointer; }
+.checkboxLabel input { width: 16px; height: 16px; accent-color: #16a34a; }

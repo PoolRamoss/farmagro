@@ -1,0 +1,150 @@
+/* Analytics area: header, tabs, KPI tiles and indicator cards. */
+
+.page { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--agro-leaf);
+}
+.title { margin: 0; font-size: 26px; font-weight: 800; color: var(--color-text-main); }
+.titleAccent { font-weight: 400; color: var(--color-text-muted); }
+.subtitle { margin: 4px 0 0; font-size: 13px; color: var(--color-text-muted); }
+
+.rangeForm { display: flex; align-items: flex-end; gap: var(--sp-2); flex-wrap: wrap; }
+.rangeField { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 600; color: var(--color-text-muted); }
+.rangeInput { composes: input from '../../shared/styles/Controls.module.css'; width: auto; background: var(--agro-paper); }
+.rangeHint { margin: 0; font-size: 11px; color: var(--color-text-muted); flex-basis: 100%; text-align: right; }
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: var(--sp-1);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab {
+  padding: var(--sp-3) var(--sp-4);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--color-action); }
+.tabActive { color: var(--color-action); border-bottom-color: var(--color-action); }
+
+/* ── Grids ─────────────────────────────────────────────────── */
+.statsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4); }
+/* Two fixed columns. auto-fit created 3-4 tracks on wide screens, so tabs with
+   2-3 regular cards left empty cells next to them. Tabs keep an even number of
+   regular cards and use `wide` for anything that should take a full row. */
+.cardsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+
+/* ── KPI tile ──────────────────────────────────────────────── */
+.statCard {
+  background: var(--agro-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.statHeader { display: flex; align-items: center; gap: var(--sp-3); }
+.statIcon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--agro-mist); font-size: 16px;
+}
+.statLabel { margin: 0; font-size: 13px; font-weight: 500; color: var(--color-text-muted); }
+.statValue { margin: 4px 0 0; font-size: 26px; font-weight: 800; color: var(--agro-forest); line-height: 1.1; }
+.statDelta { margin: 0; font-size: 11px; font-weight: 700; }
+.deltaUp { color: var(--color-success); }
+.deltaDown { color: var(--color-danger); }
+.statHint { margin: 0; font-size: 11px; font-weight: 400; color: var(--color-text-muted); }
+
+/* ── Indicator card ────────────────────────────────────────── */
+.card {
+  background: var(--agro-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+  position: relative;
+}
+.cardWide { grid-column: 1 / -1; }
+.cardHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+.cardTitle { margin: 0; font-size: 14px; font-weight: 700; color: var(--color-text-main); }
+.cardSubtitle { margin: 2px 0 0; font-size: 11px; color: var(--color-text-muted); }
+.cardAction { composes: buttonSecondary buttonSmall from '../../shared/styles/Controls.module.css'; }
+.cardBody { min-width: 0; }
+.cardState { padding: var(--sp-8) var(--sp-4); text-align: center; font-size: 13px; color: var(--color-text-muted); }
+.cardState p { margin: 0 0 var(--sp-3); }
+.cardError { color: var(--color-danger); }
+
+.highlightGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sp-4); }
+.highlight { border-left: 2px solid var(--color-border); padding-left: var(--sp-4); }
+.highlightLabel { margin: 0; font-size: 11px; color: var(--color-text-muted); }
+.highlightValue { margin: 6px 0 4px; font-size: 20px; font-weight: 800; color: var(--agro-forest); }
+.highlightHint { margin: 0; font-size: 11px; color: var(--color-text-muted); }
+
+.controlRow { display: flex; align-items: center; gap: var(--sp-2); font-size: 12px; color: var(--color-text-muted); }
+.controlSelect { composes: input from '../../shared/styles/Controls.module.css'; width: auto; padding: 6px 10px; }
+
+/* ── Table ─────────────────────────────────────────────────── */
+.tableScroll { overflow-x: auto; }
+.table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px; }
+.table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.table td { padding: 12px; border-bottom: 1px solid var(--agro-mist); color: var(--color-text-main); }
+.table tr:last-child td { border-bottom: none; }
+.alignRight { text-align: right; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.pillList { display: flex; flex-wrap: wrap; gap: 4px; }
+.pillNeutral { background: var(--agro-mist); color: var(--agro-forest); }
+.pillRed { background: #fee2e2; color: #b91c1c; }
+.pillOrange { background: #ffedd5; color: #c2410c; }
+.pillYellow { background: #fef9c3; color: #a16207; }
+.pillGreen { background: #dcfce7; color: #15803d; }
+
+@media (max-width: 960px) {
+  .cardsGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .title { font-size: 22px; }
+  .rangeHint { text-align: left; }
+}

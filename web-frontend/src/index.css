@@ -1,0 +1,223 @@
+/* ============================================================
+   FARMAGRO — Design System
+   Blend: Peak Design (editorial) + Alma Agro (Peruvian land)
+   ============================================================ */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ── FARMAGRO palette ─────────────────────────────────────── */
+
+  /* Greens — soul of the land */
+  --agro-soil:    #0d1a0f;   /* Deep dark panel — night forest        */
+  --agro-forest:     #1b4332;   /* Forest green — sidebar, heroes, strong panels */
+  --agro-leaf:      #2d6a4f;   /* Leaf green — interactions, hover               */
+  --agro-sprout:     #52b788;   /* Sprout green — active accents, badges           */
+  --agro-mist:    #f0f4f0;   /* Whitened green — soft surfaces           */
+  --agro-mint:     #95d5b2;   /* Mint green — text on dark panels       */
+
+  /* Soil and harvest */
+  --agro-harvest:   #d4a017;   /* Mustard yellow — sparse accent, emphasis       */
+  --agro-clay:   #8b5e3c;   /* Earth brown — terracotta details             */
+
+  /* Editorial neutrals (Peak Design) */
+  --agro-charcoal:    #1a2b1e;   /* Main text — near black with a green tint     */
+  --agro-slate:   #374a3c;   /* Navigation text, medium borders                 */
+  --agro-graphite:   #5a7a6a;   /* Muted text, metadata                           */
+  --agro-ash:    #c8d5cc;   /* Hairline borders, dividers                      */
+  --agro-smoke:      #e4ede6;   /* Soft separators, disabled states            */
+  --agro-paper:     #ffffff;   /* White canvas — content base               */
+
+  /* ── Semantic aliases ─────────────────────────────────── */
+  --color-primary:       var(--agro-forest);
+  --color-primary-dark:  var(--agro-soil);
+  --color-primary-light: var(--agro-sprout);
+  --color-primary-glow:  rgba(27, 67, 50, 0.2);
+  --color-accent:        var(--agro-harvest);
+
+  --color-bg:            var(--agro-paper);
+  --color-bg-soft:       var(--agro-mist);
+  --color-surface:       var(--agro-paper);
+  --color-deep-panel:    var(--agro-soil);
+
+  --color-text-main:     var(--agro-charcoal);
+  --color-text-muted:    var(--agro-graphite);
+  --color-text-light:    var(--agro-mint);
+
+  --color-border:        var(--agro-smoke);
+  --color-border-strong: var(--agro-ash);
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-display:    'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-label:      'Barlow Condensed', ui-sans-serif, 'Segoe UI', Roboto, sans-serif;
+  --font-body:       'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type scale */
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-lg:    18px;
+  --text-xl:    24px;
+  --text-2xl:   32px;
+  --text-3xl:   48px;
+  --text-4xl:   64px;
+  --text-hero:  80px;
+
+  /* ── Interactive controls (shared by admin, auth and store) ── */
+  --control-radius:        8px;
+  --control-padding-y:     10px;
+  --control-padding-x:     18px;
+  --control-font-family:   var(--font-body);
+  --control-font-size:     var(--text-sm);
+  --control-font-weight:   700;
+  --control-border:        var(--agro-ash);
+  --control-bg:            var(--agro-mist);
+  --color-action:          var(--agro-forest);
+  --color-action-hover:    var(--agro-leaf);
+  --color-on-action:       var(--agro-paper);
+  --color-danger:          #dc2626;
+  --color-danger-soft:     #fee2e2;
+  --color-success:         #16a34a;
+  --color-success-hover:   #15803d;
+  --focus-ring:            2px solid var(--agro-leaf);
+
+  /* ── Spacing (4px base) ───────────────────────────────── */
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:   12px;
+  --sp-4:   16px;
+  --sp-5:   20px;
+  --sp-6:   24px;
+  --sp-8:   32px;
+  --sp-10:  40px;
+  --sp-12:  48px;
+  --sp-16:  64px;
+  --sp-20:  80px;
+
+  /* ── Radii ─────────────────────────────────────────────── */
+  --radius-sm:   4px;   /* inputs, botones, nav          */
+  --radius-md:   8px;   /* cards, images               */
+  --radius-pill: 9999px; /* badges, filter chips          */
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --page-max:      1440px;
+  --page-padding:  clamp(24px, 8vw, 120px);
+  --section-gap:   var(--sp-20);
+
+  /* Elevation — NOT used in this system.
+     Separation comes from tone contrast and hairline borders. */
+}
+
+/* ── Reset base ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  background: var(--color-bg);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button  { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--agro-mist); }
+::-webkit-scrollbar-thumb { background: var(--agro-ash); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--agro-sprout); }
+
+/* ── Utilidades globales ────────────────────────────────────── */
+
+/* Serif display text — only for heroes and large sections */
+.display-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+/* Label uppercase — botones, etiquetas, nav */
+.label-text {
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.057em;
+}
+
+/* Hairline divider */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  border: none;
+}
+
+/* Badge pill */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.057em;
+}
+
+.badge-dark {
+  background: var(--agro-charcoal);
+  color: var(--agro-paper);
+}
+
+.badge-green {
+  background: var(--agro-sprout);
+  color: var(--agro-soil);
+}
+
+.badge-harvest {
+  background: var(--agro-harvest);
+  color: var(--agro-soil);
+}
+
+/* Centered container with max-width */
+.container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+/* Hides content visually while keeping it available to screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visible keyboard focus for links and native controls */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--agro-leaf);
+  outline-offset: 2px;
+}

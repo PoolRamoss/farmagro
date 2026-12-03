@@ -1,0 +1,71 @@
+/* ── Donut ─────────────────────────────────────────────────── */
+.donutLayout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: var(--sp-4) 0;
+}
+.donutGraphic { position: relative; width: 160px; height: 160px; flex-shrink: 0; }
+.donutGraphic svg { width: 100%; height: 100%; }
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.donutValue { font-size: 24px; font-weight: 800; color: var(--color-text-main); line-height: 1; }
+.donutLabel { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; }
+
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 160px; }
+.legendItem { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; font-size: 12px; }
+.legendDot { width: 8px; height: 8px; border-radius: 50%; }
+.legendLabel { color: var(--color-text-muted); }
+.legendValue { font-weight: 700; color: var(--color-text-main); }
+
+/* ── Columns ───────────────────────────────────────────────── */
+.columnChart { margin: 0; }
+.columns {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-4);
+  height: 220px;
+  padding-top: var(--sp-2);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+.column { flex: 1 1 0; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.columnValue { font-size: 11px; color: var(--color-text-muted); }
+.columnTrack { flex: 1; width: 100%; max-width: 44px; display: flex; align-items: flex-end; }
+.columnBar { width: 100%; border-radius: 4px 4px 0 0; min-height: 2px; transition: height 0.3s ease; }
+.columnLabel {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-bottom: 6px;
+}
+
+/* ── Horizontal bars ───────────────────────────────────────── */
+.barList { margin: 0; }
+.barRows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.barRow { display: grid; grid-template-columns: minmax(80px, 140px) minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); font-size: 12px; }
+.barLabel { color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barTrack { height: 8px; background: var(--agro-mist); border-radius: 999px; overflow: hidden; }
+.barFill { display: block; height: 100%; border-radius: 999px; min-width: 2px; }
+.barValue { font-weight: 700; color: var(--color-text-main); text-align: right; white-space: nowrap; }
+.barHint { font-weight: 400; color: var(--color-text-muted); }
+
+@media (max-width: 480px) {
+  .barRow { grid-template-columns: 1fr auto; }
+  .barTrack { grid-column: 1 / -1; grid-row: 2; }
+  .donutLayout { gap: var(--sp-4); }
+}

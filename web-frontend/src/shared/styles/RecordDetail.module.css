@@ -1,0 +1,166 @@
+/* Shared styles for KPI rows, record detail panels and financial summaries. */
+
+/* ── KPI cards: 4 per row, 2 below 768px, 1 below 480px ─────── */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 768px) { .kpiRow { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .kpiRow { grid-template-columns: 1fr; } }
+
+.kpiCard {
+  background: #fff;
+  border: 1px solid #e0ede6;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpiLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b8a7a;
+}
+
+.kpiValue {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1b4332;
+  line-height: 1;
+}
+
+/* ── Info grid inside detail dialogs ──────────────────────── */
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: #f8faf9;
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid #e0ede6;
+}
+@media (max-width: 768px) { .infoGrid { grid-template-columns: 1fr; } }
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.infoLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #6b8a7a;
+}
+
+.infoValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b2d24;
+  font-family: monospace;
+}
+
+.notes {
+  font-size: 13px;
+  color: #5a7a6a;
+  background: #f0f4f2;
+  border-radius: 8px;
+  padding: 10px 14px;
+  border-left: 3px solid #95d5b2;
+}
+
+/* ── Detail table (scrolls horizontally on narrow screens) ─── */
+.detailTableScroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detailTable {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.detailTable thead {
+  background: #f0f4f2;
+}
+
+.detailTable th {
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #5a7a6a;
+  border-bottom: 1px solid #e0ede6;
+}
+
+.detailTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f4f2;
+  color: #1b2d24;
+  vertical-align: middle;
+}
+
+.detailTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Financial summary ────────────────────────────────────── */
+.financialSummary {
+  background: #f8faf9;
+  border: 1px solid #e0ede6;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.financialRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #5a7a6a;
+}
+
+.financialRow span:last-child {
+  font-weight: 600;
+  color: #1b2d24;
+}
+
+.financialTotal {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #e0ede6;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1b4332;
+}
+
+.infoItemWide { grid-column: 1 / -1; }
+.infoValuePlain { font-family: inherit; }
+
+.lineInputGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+@media (max-width: 720px) {
+  .lineInputGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lineInputGrid > :first-child { grid-column: 1 / -1; }
+  .lineInputGrid > :last-child { grid-column: 1 / -1; }
+}

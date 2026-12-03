@@ -1,0 +1,51 @@
+.fileInput {
+  border: 2px dashed #b7e4c7;
+  border-radius: 12px;
+  padding: 20px;
+  background: #f8faf9;
+  cursor: pointer;
+  font-size: 14px;
+  width: 100%;
+}
+.fileInput:focus-visible { outline: 2px solid #2d6a4f; outline-offset: 2px; }
+
+.summary {
+  background: #f8faf9;
+  border: 1px solid #e0ede6;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.summaryTitle { font-weight: 700; font-size: 14px; color: #1b4332; margin: 0; }
+.summaryGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.summaryCard {
+  background: #fff;
+  border: 1px solid #e0ede6;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.summaryCardSuccess { background: #d8f3dc; border-color: #95d5b2; }
+.summaryCardError { background: #fee2e2; border-color: #fca5a5; }
+.summaryLabel { font-size: 11px; color: #5a7a6a; text-transform: uppercase; font-weight: 600; }
+.summaryValue { font-size: 20px; font-weight: 800; color: #1b2d24; }
+.errorList {
+  max-height: 120px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #fee2e2;
+  border-radius: 6px;
+  padding: 8px 8px 8px 24px;
+  margin: 0;
+  font-size: 12px;
+  color: #7f1d1d;
+}
+
+@media (max-width: 480px) {
+  .summaryGrid { grid-template-columns: 1fr; }
+}

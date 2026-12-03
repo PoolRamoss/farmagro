@@ -1,0 +1,213 @@
+/* ── Panel shell ────────────────────────────────────────────── */
+.panel {
+  background: #fff;
+  border: 1px solid #e0ede6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── Fila principal ─────────────────────────────────────────── */
+.mainRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+/* Search */
+.searchBox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8faf9;
+  border: 1.5px solid #e0ede6;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+
+.searchIcon { color: #8fa89b; flex-shrink: 0; }
+
+.searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: #1b2d24;
+  outline: none;
+  min-width: 0;
+}
+
+.searchInput::placeholder { color: #aabcb3; }
+
+.clearSearch {
+  background: none;
+  border: none;
+  color: #8fa89b;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0 2px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.clearSearch:hover { color: #1b2d24; }
+
+/* Filters button */
+.filterBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #f8faf9;
+  border: 1.5px solid #e0ede6;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5a7a6a;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.filterBtn:hover { border-color: #2d6a4f; color: #1b4332; background: #f0f4f2; }
+
+.filterBtnOpen {
+  border-color: #2d6a4f;
+  color: #1b4332;
+  background: #eaf5ef;
+}
+
+.badge {
+  background: #2d6a4f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.chevron {
+  transition: transform 0.2s;
+  color: #8fa89b;
+}
+.chevronOpen { transform: rotate(180deg); }
+
+/* Limpiar */
+.clearAll {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8fa89b;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.15s;
+}
+.clearAll:hover { color: #dc2626; }
+
+/* ── Collapsible panel ──────────────────────────────────────── */
+.filterBody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid #f0f4f2;
+  background: #fafcfb;
+  animation: slideDown 0.18s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Filter groups ──────────────────────────────────────── */
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 120px;
+}
+
+.filterGroupLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8fa89b;
+}
+
+/* Chips */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1.5px solid #e0ede6;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a7a6a;
+  cursor: pointer;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.chip:hover { border-color: #2d6a4f; color: #1b4332; }
+.chipActive {
+  background: #d8f3dc;
+  border-color: #2d6a4f;
+  color: #1b4332;
+}
+
+/* Select */
+.filterSelect {
+  padding: 7px 10px;
+  border: 1.5px solid #e0ede6;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #1b2d24;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.12s;
+}
+.filterSelect:focus { border-color: #2d6a4f; }
+
+/* Date range */
+.dateRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dateInput {
+  padding: 7px 8px;
+  border: 1.5px solid #e0ede6;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #1b2d24;
+  background: #fff;
+  outline: none;
+  width: 130px;
+  transition: border-color 0.12s;
+}
+.dateInput:focus { border-color: #2d6a4f; }
+
+.dateSep {
+  font-size: 12px;
+  color: #8fa89b;
+  flex-shrink: 0;
+}
