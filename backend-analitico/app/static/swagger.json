@@ -1,0 +1,854 @@
+{
+  "info": {
+    "title": "FarmAgro — Analytics Backend",
+    "description": "Analytics API for the FarmAgro system.\n\nReads the persons, products and suppliers of **MongoDB Atlas** and the sales, purchases and deliveries of **SQL Server**, using Python + Flask + Pandas.\n\n### Indicators per module\n| Module | Engine | Indicators |\n|--------|--------|:----------:|\n| Persons | MongoDB Atlas | 5 |\n| Products | MongoDB Atlas | 6 |\n| Suppliers | MongoDB Atlas | 6 |\n| Sales | SQL Server | 5 |\n| Purchases | SQL Server | 4 |\n| Deliveries | SQL Server | 7 |\n",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/v1/analytics/persons/doc-type": {
+      "get": {
+        "summary": "Distribution of persons by document type (DNI, CE, RUC, PAS).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Document type distribution"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Persons"
+        ]
+      }
+    },
+    "/api/v1/analytics/persons/client-retention": {
+      "get": {
+        "summary": "Client retention and churn rates (role=CLIENT).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Client retention KPI"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Persons"
+        ]
+      }
+    },
+    "/api/v1/analytics/persons/clients-by-ubigeo": {
+      "get": {
+        "summary": "Geographic distribution of clients by INEI ubigeo code.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Clients grouped by ubigeo"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Persons"
+        ]
+      }
+    },
+    "/api/v1/analytics/persons/role-distribution": {
+      "get": {
+        "summary": "Distribution of persons by role (ADMIN, VEND, ALMAC, DELIV, CLIENT).",
+        "description": "<br/>Reads the optional query parameter status: active, inactive or all (default all),<br/>in any letter case.<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Role distribution"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "type": "string",
+            "default": "all",
+            "description": "Filter persons by active status before grouping by role. Accepted values: active, inactive, all."
+          }
+        ],
+        "tags": [
+          "Persons"
+        ]
+      }
+    },
+    "/api/v1/analytics/persons/recent-registrations": {
+      "get": {
+        "summary": "Persons registered in the last N days, broken down by role.",
+        "description": "<br/>Reads the optional query parameter days: the look-back window, 1 to 365 (default 30).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Recent registrations by role"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "type": "integer",
+            "default": 30
+          }
+        ],
+        "tags": [
+          "Persons"
+        ]
+      }
+    },
+    "/api/v1/analytics/products/toxicity": {
+      "get": {
+        "summary": "Indicator 1 — Products by toxicity level (I, II, III, IV).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Toxicity distribution"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/v1/analytics/products/license-kpi": {
+      "get": {
+        "summary": "Indicator 2 — Products requiring a sales license (%).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "License KPI"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/v1/analytics/products/by-category": {
+      "get": {
+        "summary": "Indicator 3 — Product catalog distribution by agrochemical type.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Products by category"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/v1/analytics/products/critical-stock": {
+      "get": {
+        "summary": "Indicator 4 — Presentations below the critical stock threshold.",
+        "description": "<br/>Reads the optional query parameters threshold (stock level below which a presentation is<br/>critical, 1 or more, default 70), category (product category) and requires_license ('true'<br/>or 'false', in any letter case).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Critical stock presentations"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "threshold",
+            "in": "query",
+            "type": "integer",
+            "default": 70,
+            "description": "Stock level below which a presentation is considered critical."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "type": "string",
+            "description": "Filter by product category (e.g. Herbicides, Insecticides, Fertilizers)."
+          },
+          {
+            "name": "requires_license",
+            "in": "query",
+            "type": "boolean",
+            "description": "Filter by license requirement (true or false)."
+          }
+        ],
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/v1/analytics/products/expiring-lots": {
+      "get": {
+        "summary": "Indicator 5 — Lots expiring within N days with FEFO traffic light.",
+        "description": "<br/>Reads the optional query parameter days: the expiry horizon, 1 or more days (default 180).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Expiring lots with traffic-light color"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "type": "integer",
+            "default": 180
+          }
+        ],
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/v1/analytics/products/stock-value": {
+      "get": {
+        "summary": "Indicator 6 — Inventory value at sale price (total + by category).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Stock value KPI"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/v1/analytics/suppliers/doc-type": {
+      "get": {
+        "summary": "Indicator 1 — Suppliers by document type (RUC, DNI, CE).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Document type distribution"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Suppliers"
+        ]
+      }
+    },
+    "/api/v1/analytics/suppliers/retention": {
+      "get": {
+        "summary": "Indicator 2 — Supplier retention rate (active vs inactive).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Retention KPI"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Suppliers"
+        ]
+      }
+    },
+    "/api/v1/analytics/suppliers/by-category": {
+      "get": {
+        "summary": "Indicator 3 — Suppliers grouped by product category.",
+        "description": "<br/>Reads the optional query parameters status (active, inactive or all, default active, in any<br/>letter case) and min_suppliers (minimum suppliers per category, 1 or more, default 1).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Suppliers by category"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "type": "string",
+            "default": "active",
+            "description": "Filter suppliers by active status. Accepted values: active, inactive, all."
+          },
+          {
+            "name": "min_suppliers",
+            "in": "query",
+            "type": "integer",
+            "default": 1,
+            "description": "Only include categories with at least this many suppliers."
+          }
+        ],
+        "tags": [
+          "Suppliers"
+        ]
+      }
+    },
+    "/api/v1/analytics/suppliers/recent": {
+      "get": {
+        "summary": "Indicator 4 — Suppliers registered in the last N days.",
+        "description": "<br/>Reads the optional query parameter days: the look-back window, 1 to 365 (default 90).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Recent suppliers"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "type": "integer",
+            "default": 90
+          }
+        ],
+        "tags": [
+          "Suppliers"
+        ]
+      }
+    },
+    "/api/v1/analytics/suppliers/by-ubigeo": {
+      "get": {
+        "summary": "Indicator 5 — Geographic concentration of active suppliers.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Suppliers by geographic zone"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Suppliers"
+        ]
+      }
+    },
+    "/api/v1/analytics/suppliers/top-variety": {
+      "get": {
+        "summary": "Indicator 6 — Top suppliers with the most product category variety.",
+        "description": "<br/>Reads the optional query parameter top: the number of suppliers, 1 to 50 (default 10).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Top suppliers by variety"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "type": "integer",
+            "default": 10
+          }
+        ],
+        "tags": [
+          "Suppliers"
+        ]
+      }
+    },
+    "/api/v1/analytics/sales/summary": {
+      "get": {
+        "summary": "General sales summary: total, amount, average, by status.",
+        "description": "<br/>Reads the optional query parameters date_from and date_to (YYYY-MM-DD, date_to not before<br/>date_from), channel (Store, WhatsApp, Web, Phone or Other) and payment_method (Cash,<br/>Transfer, Yape or Plin).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Sales summary"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "type": "string",
+            "description": "Start date filter (YYYY-MM-DD)."
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "type": "string",
+            "description": "End date filter (YYYY-MM-DD)."
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "type": "string",
+            "description": "Filter by sales channel. Accepted values: Store, WhatsApp, Web, Phone, Other."
+          },
+          {
+            "name": "payment_method",
+            "in": "query",
+            "type": "string",
+            "description": "Filter by payment method. Accepted values: Cash, Transfer, Yape, Plin."
+          }
+        ],
+        "tags": [
+          "Sales"
+        ]
+      }
+    },
+    "/api/v1/analytics/sales/by-status": {
+      "get": {
+        "summary": "Sales distribution by status (PAID, PENDING, CANCELLED).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Sales by status"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Sales"
+        ]
+      }
+    },
+    "/api/v1/analytics/sales/by-channel": {
+      "get": {
+        "summary": "Sales distribution by sales channel.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Sales by channel"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Sales"
+        ]
+      }
+    },
+    "/api/v1/analytics/sales/by-payment-method": {
+      "get": {
+        "summary": "Sales distribution by payment method.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Sales by payment method"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Sales"
+        ]
+      }
+    },
+    "/api/v1/analytics/sales/top-products": {
+      "get": {
+        "summary": "Top N products by units sold and revenue.",
+        "description": "<br/>Reads the optional query parameter top: the number of products, 1 to 50 (default 10).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Top sold products"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "type": "integer",
+            "default": 10
+          }
+        ],
+        "tags": [
+          "Sales"
+        ]
+      }
+    },
+    "/api/v1/analytics/purchases/summary": {
+      "get": {
+        "summary": "General purchases summary: total orders, amount, average, by status.",
+        "description": "<br/>Reads the optional query parameters status (PAID, PENDING or CANCELLED), date_from and<br/>date_to (YYYY-MM-DD, date_to not before date_from) and supplier_id (MongoDB supplier _id).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Purchases summary"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "type": "string",
+            "description": "Filter by purchase status. Accepted values: PAID, PENDING, CANCELLED."
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "type": "string",
+            "description": "Start date filter (YYYY-MM-DD)."
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "type": "string",
+            "description": "End date filter (YYYY-MM-DD)."
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "type": "string",
+            "description": "MongoDB supplier _id (e.g. SUP001)."
+          }
+        ],
+        "tags": [
+          "Purchases"
+        ]
+      }
+    },
+    "/api/v1/analytics/purchases/by-status": {
+      "get": {
+        "summary": "Purchase orders distribution by status.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Purchases by status"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Purchases"
+        ]
+      }
+    },
+    "/api/v1/analytics/purchases/top-suppliers": {
+      "get": {
+        "summary": "Top N suppliers by purchase volume.",
+        "description": "<br/>Reads the optional query parameter top: the number of suppliers, 1 to 50 (default 10).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Top suppliers"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "type": "integer",
+            "default": 10
+          }
+        ],
+        "tags": [
+          "Purchases"
+        ]
+      }
+    },
+    "/api/v1/analytics/purchases/top-products": {
+      "get": {
+        "summary": "Top N products by units purchased and total spend.",
+        "description": "<br/>Reads the optional query parameter top: the number of products, 1 to 50 (default 10).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Top purchased products"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "top",
+            "in": "query",
+            "type": "integer",
+            "default": 10
+          }
+        ],
+        "tags": [
+          "Purchases"
+        ]
+      }
+    },
+    "/api/v1/analytics/deliveries/summary": {
+      "get": {
+        "summary": "General deliveries summary: total, delivery rate, by status.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Deliveries summary"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Deliveries"
+        ]
+      }
+    },
+    "/api/v1/analytics/deliveries/by-status": {
+      "get": {
+        "summary": "Indicator 1 — Deliveries by status (DELIVERED, PENDING, ON_THE_WAY, CANCELLED).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Deliveries by status"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Deliveries"
+        ]
+      }
+    },
+    "/api/v1/analytics/deliveries/by-type": {
+      "get": {
+        "summary": "Indicator 2 — Deliveries by type (Delivery, Pickup, Courier).",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Deliveries by type"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Deliveries"
+        ]
+      }
+    },
+    "/api/v1/analytics/deliveries/by-department": {
+      "get": {
+        "summary": "Indicator 3 — Deliveries by department (JOIN DELIVERIES × UBIGEO).",
+        "description": "<br/>Reads the optional query parameters status (DELIVERED, PENDING, ON_THE_WAY or CANCELLED)<br/>and date_from and date_to (YYYY-MM-DD bounds on scheduled_date, date_to not before date_from).<br/><br/>Returns:<br/>    200 with the indicator JSON, 400 if a parameter is invalid, or 500 if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Deliveries by department"
+          },
+          "400": {
+            "description": "Invalid parameter"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "type": "string",
+            "description": "Filter by delivery status. Accepted values: DELIVERED, PENDING, ON_THE_WAY, CANCELLED."
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "type": "string",
+            "description": "Start date filter on scheduled_date (YYYY-MM-DD)."
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "type": "string",
+            "description": "End date filter on scheduled_date (YYYY-MM-DD)."
+          }
+        ],
+        "tags": [
+          "Deliveries"
+        ]
+      }
+    },
+    "/api/v1/analytics/deliveries/fulfillment": {
+      "get": {
+        "summary": "Indicator 4 — On-time delivery rate and average delay days.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Fulfillment KPI"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Deliveries"
+        ]
+      }
+    },
+    "/api/v1/analytics/deliveries/late": {
+      "get": {
+        "summary": "Indicator 5 — Open deliveries past their scheduled date.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Late deliveries alert list"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Deliveries"
+        ]
+      }
+    },
+    "/api/v1/analytics/deliveries/value-by-department": {
+      "get": {
+        "summary": "Indicator 6 — Value of delivered sales by department.",
+        "description": "<br/>Returns:<br/>    200 with the indicator JSON, or 500 with an error message if the service fails.<br/>",
+        "responses": {
+          "200": {
+            "description": "Delivered sales value by department"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "tags": [
+          "Deliveries"
+        ]
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Application name, version, status and useful links.",
+        "description": "<br/>Returns:<br/>    JSON with app, version, status, stack, docs and health.<br/>",
+        "responses": {
+          "200": {
+            "description": "App status and version"
+          }
+        },
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health check — confirms the service is available.",
+        "description": "<br/>Returns:<br/>    JSON {\"status\": \"ok\"}.<br/>",
+        "responses": {
+          "200": {
+            "description": "Service is up"
+          }
+        },
+        "tags": [
+          "System"
+        ]
+      }
+    }
+  },
+  "definitions": {},
+  "swagger": "2.0",
+  "basePath": "/",
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "tags": [
+    {
+      "name": "System",
+      "description": "Health check and app status"
+    },
+    {
+      "name": "Persons",
+      "description": "5 indicators — MongoDB Atlas"
+    },
+    {
+      "name": "Products",
+      "description": "6 indicators — MongoDB Atlas"
+    },
+    {
+      "name": "Suppliers",
+      "description": "6 indicators — MongoDB Atlas"
+    },
+    {
+      "name": "Sales",
+      "description": "5 indicators — SQL Server"
+    },
+    {
+      "name": "Purchases",
+      "description": "4 indicators — SQL Server"
+    },
+    {
+      "name": "Deliveries",
+      "description": "7 indicators — SQL Server"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ]
+}
