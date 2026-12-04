@@ -87,7 +87,7 @@ export default function ProductsPage() {
           key={editingProduct?.id ?? 'new'}
           product={editingProduct}
           onClose={() => setEditor({ mode: 'closed' })}
-          onSave={(request) => actions.save(editingProduct, request)}
+          onSave={(request, image) => actions.save(editingProduct, request, image)}
         />
       )}
 

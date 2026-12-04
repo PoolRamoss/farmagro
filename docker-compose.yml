@@ -74,6 +74,9 @@ services:
       R2DBC_PASSWORD: ${SQL_ADMIN_PASSWORD}
       SERVER_PORT: "8080"
       KAFKA_BOOTSTRAP_SERVERS: ""
+      FARMAGRO_UPLOADS_DIR: /data/uploads
+    volumes:
+      - uploads-data:/data/uploads
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
@@ -110,3 +113,4 @@ services:
 volumes:
   sqlserver-data:
   mongodb-data:
+  uploads-data:

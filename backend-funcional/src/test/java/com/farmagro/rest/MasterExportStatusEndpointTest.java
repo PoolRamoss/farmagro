@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.server.ResponseStatusException;
 import com.farmagro.service.ProductExportService;
+import com.farmagro.service.ProductImageService;
 import com.farmagro.service.ProductImportService;
 import com.farmagro.service.PersonExportService;
 import com.farmagro.service.PersonImportService;
@@ -42,7 +43,7 @@ class MasterExportStatusEndpointTest {
         AtomicReference<Object> receivedFilter = new AtomicReference<>();
         ProductExportService exportService = mock(ProductExportService.class, captureFilter(receivedFilter));
         ProductRest controller = new ProductRest(mock(ProductService.class), mock(ProductImportService.class),
-                exportService);
+                exportService, mock(ProductImageService.class));
 
         assertFilterIsForwarded(controller, EXCEL_METHOD, ACTIVE_INPUT, RecordStatusFilter.ACTIVE, receivedFilter);
         assertFilterIsForwarded(controller, PDF_METHOD, INACTIVE_INPUT, RecordStatusFilter.INACTIVE, receivedFilter);

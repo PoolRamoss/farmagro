@@ -25,6 +25,11 @@ export default defineConfig(({ mode }) => {
           target: apiProxyTarget,
           changeOrigin: true,
         },
+        // Product pictures uploaded through the admin panel are served by the functional backend.
+        '/uploads': {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
       },
     },
     test: {

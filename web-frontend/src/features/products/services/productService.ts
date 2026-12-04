@@ -79,6 +79,17 @@ export const productService = {
   update: (id: string, request: ProductRequest) =>
     httpClient.put<unknown>(`/products/${pathSegment(id)}`, request).then((r) => toRequiredProduct(r.data)),
 
+  /** Sends the picture picked on the computer; the backend stores it and returns the product with its new `imageUrl`. */
+  uploadImage: (id: string, file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return httpClient
+      .post<unknown>(`/products/${pathSegment(id)}/image`, formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((r) => toRequiredProduct(r.data));
+  },
+
+  removeImage: (id: string) => httpClient.delete<unknown>(`/products/${pathSegment(id)}/image`).then((r) => toRequiredProduct(r.data)),
+
   deactivate: (id: string) => httpClient.patch(`/products/${pathSegment(id)}/delete`).then(() => undefined),
 
   restore: (id: string) => httpClient.patch(`/products/${pathSegment(id)}/restore`).then(() => undefined),
