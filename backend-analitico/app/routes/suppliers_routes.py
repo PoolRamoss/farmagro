@@ -1,5 +1,5 @@
 """
-Suppliers routes — MongoDB Atlas (6 indicators).
+Suppliers routes — MongoDB (6 indicators).
 Prefix: /api/v1/analytics/suppliers
 
 Each handler takes its OpenAPI spec from @swag_from. Its docstring ends with a bare '---'

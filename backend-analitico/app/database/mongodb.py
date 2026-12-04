@@ -1,5 +1,5 @@
 """
-MongoDB Atlas connection shared by the MongoDB repositories.
+MongoDB connection shared by the MongoDB repositories.
 
 One MongoClient is created on first use and reused by every request; close_connection
 releases it.
@@ -16,7 +16,7 @@ def get_client() -> MongoClient:
     """Returns the reusable MongoClient singleton.
 
     Returns:
-        MongoClient: Active connection to MongoDB Atlas.
+        MongoClient: Active connection to MongoDB.
 
     Raises:
         pymongo.errors.ConfigurationError: When MONGODB_URI is empty or not a valid connection string.

@@ -28,15 +28,15 @@ SWAGGER_TEMPLATE = {
         "title":       "FarmAgro — Analytics Backend",
         "description": (
             "Analytics API for the FarmAgro system.\n\n"
-            "Reads the persons, products and suppliers of **MongoDB Atlas** "
+            "Reads the persons, products and suppliers of **MongoDB** "
             "and the sales, purchases and deliveries of **SQL Server**, using "
             "Python + Flask + Pandas.\n\n"
             "### Indicators per module\n"
             "| Module | Engine | Indicators |\n"
             "|--------|--------|:----------:|\n"
-            "| Persons | MongoDB Atlas | 5 |\n"
-            "| Products | MongoDB Atlas | 6 |\n"
-            "| Suppliers | MongoDB Atlas | 6 |\n"
+            "| Persons | MongoDB | 5 |\n"
+            "| Products | MongoDB | 6 |\n"
+            "| Suppliers | MongoDB | 6 |\n"
             "| Sales | SQL Server | 5 |\n"
             "| Purchases | SQL Server | 4 |\n"
             "| Deliveries | SQL Server | 7 |\n"
@@ -47,9 +47,9 @@ SWAGGER_TEMPLATE = {
     "schemes":  ["http", "https"],
     "tags": [
         {"name": "System",     "description": "Health check and app status"},
-        {"name": "Persons",    "description": "5 indicators — MongoDB Atlas"},
-        {"name": "Products",   "description": "6 indicators — MongoDB Atlas"},
-        {"name": "Suppliers",  "description": "6 indicators — MongoDB Atlas"},
+        {"name": "Persons",    "description": "5 indicators — MongoDB"},
+        {"name": "Products",   "description": "6 indicators — MongoDB"},
+        {"name": "Suppliers",  "description": "6 indicators — MongoDB"},
         {"name": "Sales",      "description": "5 indicators — SQL Server"},
         {"name": "Purchases",  "description": "4 indicators — SQL Server"},
         {"name": "Deliveries", "description": "7 indicators — SQL Server"},

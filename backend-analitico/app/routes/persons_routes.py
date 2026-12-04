@@ -1,5 +1,5 @@
 """
-Persons routes — MongoDB Atlas (5 indicators).
+Persons routes — MongoDB (5 indicators).
 Prefix: /api/v1/analytics/persons
 
 Each handler takes its OpenAPI spec from @swag_from. Its docstring ends with a bare '---'

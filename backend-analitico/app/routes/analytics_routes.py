@@ -2,9 +2,9 @@
 Analytics blueprint — Flask.
 Registers all module sub-blueprints under /api/v1/analytics.
 
-  /api/v1/analytics/persons/*    → MongoDB Atlas (5 indicators)
-  /api/v1/analytics/products/*   → MongoDB Atlas (6 indicators)
-  /api/v1/analytics/suppliers/*  → MongoDB Atlas (6 indicators)
+  /api/v1/analytics/persons/*    → MongoDB (5 indicators)
+  /api/v1/analytics/products/*   → MongoDB (6 indicators)
+  /api/v1/analytics/suppliers/*  → MongoDB (6 indicators)
   /api/v1/analytics/sales/*      → SQL Server    (5 indicators)
   /api/v1/analytics/purchases/*  → SQL Server    (4 indicators)
   /api/v1/analytics/deliveries/* → SQL Server    (7 indicators)

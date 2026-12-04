@@ -1,5 +1,5 @@
 """
-Supplier repository — MongoDB Atlas.
+Supplier repository — MongoDB.
 Collection: suppliers.
 Queries only: every function is a find() that returns documents, and the suppliers
 service groups, counts and calculates.

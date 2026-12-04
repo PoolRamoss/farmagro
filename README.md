@@ -24,14 +24,14 @@ Persistencia políglota: cada motor guarda el tipo de dato para el que es más a
            │                       │                  └───────┬──────┬─────┘
            ▼                       ▼                          │      │
    ┌────────────────┐      ┌────────────────┐                 │      │
-   │ MongoDB Atlas  │      │  SQL Server    │◄────────────────┘      │
+   │ MongoDB        │      │  SQL Server    │◄────────────────┘      │
    │ personas,      │◄─────┤ compras, ventas│                        │
    │ proveedores,   │      │ y entregas     │                        │
    │ productos      │◄───────────────────────────────────────────────┘
    └────────────────┘      └────────────────┘
 ```
 
-- **MongoDB** (Atlas en producción, contenedor en local): datos maestros con documentos embebidos (productos → presentaciones → lotes).
+- **MongoDB** (contenedor local): datos maestros con documentos embebidos (productos → presentaciones → lotes).
 - **SQL Server**: núcleo transaccional (compras, ventas, detalles y entregas) y ubigeo.
 - Las tablas SQL referencian a MongoDB con columnas `mongo_id_*`, sin clave foránea real.
 - El **backend funcional** escribe y lee; el **analítico** solo lee y calcula indicadores.
