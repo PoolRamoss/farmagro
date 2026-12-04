@@ -11,6 +11,7 @@ import com.farmagro.service.PersonExportService;
 import com.farmagro.service.PersonImportService;
 import com.farmagro.service.PersonService;
 import com.farmagro.service.ProductExportService;
+import com.farmagro.service.ProductImageService;
 import com.farmagro.service.ProductImportService;
 import com.farmagro.service.ProductService;
 import com.farmagro.service.SupplierExportService;
@@ -165,7 +166,8 @@ class MasterExportHttpTest {
         when(persons.exportPdf(any(RecordStatusFilter.class))).thenReturn(Mono.just(EXPORT_BYTES));
         WebTestClient client = WebTestClient
                 .bindToController(
-                        new ProductRest(mock(ProductService.class), mock(ProductImportService.class), products),
+                        new ProductRest(mock(ProductService.class), mock(ProductImportService.class), products,
+                                mock(ProductImageService.class)),
                         new SupplierRest(mock(SupplierService.class), suppliers, mock(SupplierImportService.class)),
                         new PersonRest(mock(PersonService.class), mock(PersonImportService.class), persons))
                 .apply(new ApplicationErrorHandler())

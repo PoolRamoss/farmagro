@@ -7,6 +7,7 @@ import com.farmagro.util.StatusFilters;
 import com.farmagro.dto.ProductDTO;
 import com.farmagro.dto.ImportResultDTO;
 import com.farmagro.service.ProductExportService;
+import com.farmagro.service.ProductImageService;
 import com.farmagro.service.ProductImportService;
 import com.farmagro.service.ProductService;
 import jakarta.validation.Valid;
@@ -29,6 +30,7 @@ public class ProductRest {
     private final ProductService productService;
     private final ProductImportService productImportService;
     private final ProductExportService productExportService;
+    private final ProductImageService productImageService;
 
     @GetMapping
     public Flux<ProductDTO> getAll(@DefaultPageSize(AppConstants.DEFAULT_LIST_PAGE_SIZE) PageQuery pageQuery) {
@@ -115,5 +117,15 @@ public class ProductRest {
     @PostMapping(value = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Mono<ImportResultDTO> importProducts(@RequestPart("file") FilePart file) {
         return productImportService.importProducts(file);
+    }
+
+    @PostMapping(value = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Mono<ProductDTO> uploadImage(@PathVariable String id, @RequestPart("file") FilePart file) {
+        return productImageService.upload(id, file);
+    }
+
+    @DeleteMapping("/{id}/image")
+    public Mono<ProductDTO> removeImage(@PathVariable String id) {
+        return productImageService.remove(id);
     }
 }

@@ -12,6 +12,7 @@ import com.farmagro.service.PersonExportService;
 import com.farmagro.service.PersonImportService;
 import com.farmagro.service.PersonService;
 import com.farmagro.service.ProductExportService;
+import com.farmagro.service.ProductImageService;
 import com.farmagro.service.ProductImportService;
 import com.farmagro.service.ProductService;
 import com.farmagro.service.SupplierExportService;
@@ -55,7 +56,7 @@ class MasterExportEndpointContractTest {
     void productExportEndpointsShouldKeepTheirContract() {
         ProductExportService exportService = mock(ProductExportService.class, returnsBytes());
         ProductRest controller = new ProductRest(mock(ProductService.class), mock(ProductImportService.class),
-                exportService);
+                exportService, mock(ProductImageService.class));
 
         assertRoutes(controller, PRODUCTS_PATH);
         assertDownload(controller, EXCEL_METHOD, PRODUCTS_EXCEL_FILE, EXCEL_CONTENT_TYPE);

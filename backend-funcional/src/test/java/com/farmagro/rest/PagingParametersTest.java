@@ -13,6 +13,7 @@ import com.farmagro.service.PersonExportService;
 import com.farmagro.service.PersonImportService;
 import com.farmagro.service.PersonService;
 import com.farmagro.service.ProductExportService;
+import com.farmagro.service.ProductImageService;
 import com.farmagro.service.ProductImportService;
 import com.farmagro.service.ProductService;
 import com.farmagro.service.PurchaseService;
@@ -55,7 +56,8 @@ class PagingParametersTest {
     private final PurchaseService purchaseService = mock(PurchaseService.class, emptyAnswers());
     private final WebTestClient client = WebTestClient.bindToController(
                     new PersonRest(personService, mock(PersonImportService.class), mock(PersonExportService.class)),
-                    new ProductRest(productService, mock(ProductImportService.class), mock(ProductExportService.class)),
+                    new ProductRest(productService, mock(ProductImportService.class), mock(ProductExportService.class),
+                            mock(ProductImageService.class)),
                     new SupplierRest(supplierService, mock(SupplierExportService.class),
                             mock(SupplierImportService.class)),
                     new SaleRest(saleService),
