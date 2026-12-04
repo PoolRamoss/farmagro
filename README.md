@@ -60,37 +60,22 @@ farmagro/
 
 ## Cómo levantarlo con Docker
 
-Cada componente trae su `Dockerfile`, y las bases de datos su propio `compose.yaml`.
-
-**1 · Bases de datos** (SQL Server + MongoDB con datos de ejemplo):
+Un solo `docker-compose.yml` levanta todo el sistema: SQL Server y MongoDB con datos de ejemplo, los dos backends y la web.
 
 ```bash
-cd database
-cp .env.example .env        # define las contraseñas
-docker compose up -d
+git clone https://github.com/PoolRamoss/farmagro.git
+cd farmagro
+cp .env.example .env        # define las contraseñas de las bases de datos
+docker compose up --build
 ```
 
-**2 · Backends**: copia el `.env.example` de cada uno a `.env`, apunta a las bases de datos y construye:
+Cuando termine de arrancar (la primera vez descarga unas imágenes grandes), abre **http://localhost:3000**. La web hace de proxy hacia ambos backends, así que no hace falta publicar más puertos. Swagger queda en `/swagger-ui.html` (API funcional) y `/docs` (API analítica).
 
-```bash
-docker build -t farmagro-backend  backend-funcional
-docker build -t farmagro-analitico backend-analitico
-docker run -d --env-file backend-funcional/.env -p 8080:8080 farmagro-backend
-docker run -d --env-file backend-analitico/.env -p 8000:8000 farmagro-analitico
-```
+**Usuarios de demostración:** `admin1@farmagro.pe` con contraseña `Demo1234!` (datos ficticios). El resto de roles (vendedor, almacenero, repartidor y cliente) usan la misma contraseña.
 
-**3 · Frontend web**:
+Para empezar de cero, con los datos de ejemplo recargados: `docker compose down -v`. Si cambias las contraseñas del `.env` después de haber arrancado, necesitas ese mismo comando, porque las bases de datos conservan la contraseña con la que se crearon.
 
-```bash
-docker build -t farmagro-web web-frontend
-docker run -d -p 3000:8080 \
-  -e BACKEND_UPSTREAM=http://host.docker.internal:8080 \
-  -e ANALYTICS_UPSTREAM=http://host.docker.internal:8000 farmagro-web
-```
-
-La app móvil se ejecuta con Expo (`cd movil && npm ci && npm start`). El detalle de cada paso está en el README de su carpeta.
-
-**Usuarios de demostración:** `admin1@farmagro.pe` con contraseña `Demo1234!` (datos ficticios).
+Para trabajar solo con las bases de datos, usa el `compose.yaml` de `database/`. La app móvil queda fuera del compose: se ejecuta con Expo (`cd movil && npm ci && npm start`). El detalle de cada componente está en el README de su carpeta.
 
 ## Mi participación
 
