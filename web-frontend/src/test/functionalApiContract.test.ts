@@ -130,6 +130,7 @@ type Complete<T> = { [K in keyof T]-?: Complete<NonNullable<T[K]>> };
 const AUTH_RESPONSE = { id: 'PER001', role: 'ADMIN', email: 'a@farmagro.pe', firstNames: 'Ana', lastNames: 'Q' };
 const SAMPLE_DELIVERY = { idDelivery: 5, deliveryType: 'Pickup', reference: 'REF-5', status: 'PENDING' } as Delivery;
 const IMPORT_FILE = new File(['name'], 'catalog.csv', { type: 'text/csv' });
+const IMAGE_FILE = new File(['png'], 'foto.png', { type: 'image/png' });
 
 const REGISTER: Complete<RegisterRequest> = {
   documentType: 'DNI', documentNumber: '12345678', firstNames: 'Ana', lastNames: 'Diaz', phone: '987654321',
@@ -180,6 +181,7 @@ const BODY_CALLS: Array<[operation: string, serviceMethod: string, call: () => P
   ['POST /products', 'productService.create', () => productService.create(PRODUCT)],
   ['PUT /products/{id}', 'productService.update', () => productService.update('PRD001', PRODUCT)],
   ['POST /products/import', 'importCatalogFile', () => importCatalogFile('products', IMPORT_FILE)],
+  ['POST /products/{id}/image', 'productService.uploadImage', () => productService.uploadImage('PRD001', IMAGE_FILE)],
   ['POST /suppliers', 'supplierService.create', () => supplierService.create(SUPPLIER)],
   ['PUT /suppliers/{id}', 'supplierService.update', () => supplierService.update('SUP001', SUPPLIER)],
   ['POST /suppliers/import', 'importCatalogFile', () => importCatalogFile('suppliers', IMPORT_FILE)],
@@ -217,6 +219,8 @@ const CALLS: Array<[operation: string, serviceMethod: string, call: () => Promis
   ['PUT /products/{id}', 'productService.update', () => productService.update('PRD001', {} as ProductRequest)],
   ['PATCH /products/{id}/delete', 'productService.deactivate', () => productService.deactivate('PRD001')],
   ['PATCH /products/{id}/restore', 'productService.restore', () => productService.restore('PRD001')],
+  ['POST /products/{id}/image', 'productService.uploadImage', () => productService.uploadImage('PRD001', IMAGE_FILE)],
+  ['DELETE /products/{id}/image', 'productService.removeImage', () => productService.removeImage('PRD001')],
   ['GET /products/export/excel', 'downloadCatalogExport', () => downloadCatalogExport('products', 'excel', 'inactive', 'productos')],
   ['GET /products/export/pdf', 'downloadCatalogExport', () => downloadCatalogExport('products', 'pdf', 'all', 'productos')],
   ['GET /products/template/excel', 'downloadCatalogTemplate', () => downloadCatalogTemplate('products', 'plantilla_productos.xlsx')],
@@ -320,7 +324,7 @@ describe('functional API contract (docs/api/functional-api.openapi.json)', () =>
 
   it('checks the body of every contract operation that declares one', () => {
     const withBody = CONTRACT.filter((entry) => entry.bodySchema).map((entry) => entry.operation);
-    expect(withBody.length).toBe(17);
+    expect(withBody.length).toBe(18);
     expect(withBody.filter((operation) => !BODY_CALLS.some(([checked]) => checked === operation))).toEqual([]);
   });
 

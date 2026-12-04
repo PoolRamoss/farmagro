@@ -32,8 +32,13 @@ export default function ProductsTable({ products, onEdit, onToggleStatus }: Prod
             return (
               <tr key={product.id} className={product.status ? '' : styles.inactive}>
                 <td>
-                  <div className={styles.name}>{product.name}</div>
-                  {product.skuCode && <div className={`${styles.subtext} ${styles.mono}`}>{product.skuCode}</div>}
+                  <div className={styles.productCell}>
+                    {product.imageUrl ? <img src={product.imageUrl} alt="" className={styles.thumb} loading="lazy" /> : <span className={styles.thumbEmpty} aria-hidden="true">📦</span>}
+                    <div>
+                      <div className={styles.name}>{product.name}</div>
+                      {product.skuCode && <div className={`${styles.subtext} ${styles.mono}`}>{product.skuCode}</div>}
+                    </div>
+                  </div>
                 </td>
                 <td>{product.brand}</td>
                 <td>

@@ -25,6 +25,12 @@ if (typeof globalThis.localStorage?.clear !== 'function') {
   Object.defineProperty(window, 'localStorage', { value: storage, configurable: true });
 }
 
+// jsdom does not implement object URLs, which the image preview of the product form relies on.
+if (typeof URL.createObjectURL !== 'function') {
+  Object.defineProperty(URL, 'createObjectURL', { value: () => 'blob:preview', configurable: true, writable: true });
+  Object.defineProperty(URL, 'revokeObjectURL', { value: () => undefined, configurable: true, writable: true });
+}
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

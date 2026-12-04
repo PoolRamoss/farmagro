@@ -1,9 +1,12 @@
 import FormField from '../../../shared/components/FormField';
 import Modal from '../../../shared/components/Modal';
 import { PRODUCT_CATEGORIES } from '../../../shared/constants/productCategories';
+import { useState } from 'react';
 import { useAsyncAction } from '../../../shared/hooks/useAsyncAction';
 import { useValidatedForm } from '../../../shared/hooks/useValidatedForm';
 import type { Product, ProductRequest } from '../types/product.types';
+import type { ProductImageChange } from '../utils/productImage';
+import ProductImageField from './ProductImageField';
 import {
   MIN_DESCRIPTION_LENGTH,
   toProductFormValues,
@@ -17,14 +20,15 @@ import pageStyles from '../../../shared/styles/AdminPage.module.css';
 interface ProductFormModalProps {
   product: Product | null;
   onClose: () => void;
-  /** Persists the product; must reject on failure so the dialog stays open. */
-  onSave: (request: ProductRequest) => Promise<void>;
+  /** Persists the product and its picture change; must reject on failure so the dialog stays open. */
+  onSave: (request: ProductRequest, image: ProductImageChange | null) => Promise<void>;
 }
 
 /** Create/edit dialog; remounted per record through `key` by the parent. */
 export default function ProductFormModal({ product, onClose, onSave }: ProductFormModalProps) {
   const isEdit = product !== null;
   const save = useAsyncAction();
+  const [image, setImage] = useState<ProductImageChange | null>(null);
   const { values, errors, setField, validate } = useValidatedForm(toProductFormValues(product), {
     validateField: validateProductField,
     validateForm: validateProductForm,
@@ -32,7 +36,7 @@ export default function ProductFormModal({ product, onClose, onSave }: ProductFo
 
   const handleSubmit = async () => {
     if (!validate()) return;
-    const saved = await save.run(() => onSave(toProductRequest(values, product)));
+    const saved = await save.run(() => onSave(toProductRequest(values, product), image));
     if (saved) onClose();
   };
 
@@ -106,6 +110,8 @@ export default function ProductFormModal({ product, onClose, onSave }: ProductFo
               onChange={(event) => setField('sanitaryRegistration', event.target.value)} />
           )}
         </FormField>
+
+        <ProductImageField currentUrl={product?.imageUrl} change={image} onChange={setImage} />
 
         <div className={formStyles.divider}>Presentación y precio comercial</div>
         <div className={formStyles.formRow}>
