@@ -73,7 +73,9 @@ Cuando termine de arrancar (la primera vez descarga unas imágenes grandes), abr
 
 **Usuarios de demostración:** `admin1@farmagro.pe` con contraseña `Demo1234!` (datos ficticios). El resto de roles (vendedor, almacenero, repartidor y cliente) usan la misma contraseña.
 
-Para empezar de cero, con los datos de ejemplo recargados: `docker compose down -v`. Si cambias las contraseñas del `.env` después de haber arrancado, necesitas ese mismo comando, porque las bases de datos conservan la contraseña con la que se crearon.
+Las imágenes de producto se suben desde el panel de administración (Productos → editar) y se guardan en el volumen `uploads-data`, así que sobreviven a reiniciar los contenedores.
+
+Para empezar de cero, con los datos de ejemplo recargados: `docker compose down -v`. Esto también borra las imágenes subidas. Si cambias las contraseñas del `.env` después de haber arrancado, necesitas ese mismo comando, porque las bases de datos conservan la contraseña con la que se crearon.
 
 Para trabajar solo con las bases de datos, usa el `compose.yaml` de `database/`. La app móvil queda fuera del compose: se ejecuta con Expo (`cd movil && npm ci && npm start`). El detalle de cada componente está en el README de su carpeta.
 
