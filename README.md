@@ -58,41 +58,100 @@ farmagro/
 └── database/           Scripts SQL Server y MongoDB + Docker     → README propio
 ```
 
-## Cómo levantarlo con Docker
+## Probar la demo
 
-Un solo `docker-compose.yml` levanta todo el sistema: SQL Server y MongoDB con datos de ejemplo, los dos backends y la web.
+Un solo `docker-compose.yml` levanta todo el sistema con datos de ejemplo ya cargados: SQL Server, MongoDB, los dos backends y la web. Solo necesitas [Docker](https://docs.docker.com/get-docker/) con Compose.
 
 ```bash
 git clone https://github.com/PoolRamoss/farmagro.git
 cd farmagro
-cp .env.example .env        # define las contraseñas de las bases de datos
+cp .env.example .env        # contraseñas locales de las bases de datos (puedes dejarlas como están)
 docker compose up --build
 ```
 
-Cuando termine de arrancar (la primera vez descarga unas imágenes grandes), abre **http://localhost:3000**. La web hace de proxy hacia ambos backends, así que no hace falta publicar más puertos. Swagger queda en `/swagger-ui.html` (API funcional) y `/docs` (API analítica).
+La primera vez descarga imágenes grandes (más de 1 GB) y tarda unos minutos. Cuando los contenedores estén arriba, abre **http://localhost:3000**.
 
-**Usuarios de demostración:** `admin1@farmagro.pe` con contraseña `Demo1234!` (datos ficticios). El resto de roles (vendedor, almacenero, repartidor y cliente) usan la misma contraseña.
+### Usuarios de demostración
 
-Las imágenes de producto se suben desde el panel de administración (Productos → editar) y se guardan en el volumen `uploads-data`, así que sobreviven a reiniciar los contenedores.
+Todos usan la contraseña **`Demo1234!`** (datos ficticios). Entra en **http://localhost:3000/login**; cada rol ve las pantallas que le corresponden.
 
-Para empezar de cero, con los datos de ejemplo recargados: `docker compose down -v`. Esto también borra las imágenes subidas. Si cambias las contraseñas del `.env` después de haber arrancado, necesitas ese mismo comando, porque las bases de datos conservan la contraseña con la que se crearon.
+| Rol | Correo | Qué puede hacer |
+|---|---|---|
+| Administrador | `admin1@farmagro.pe` | Todo: personas, productos (con imágenes), proveedores, compras, ventas, entregas, inventario y analítica |
+| Vendedor | `m.soto@farmagro.pe` | Registrar ventas y consultar clientes |
+| Almacenero | `c.huanca@farmagro.pe` | Inventario, alertas de stock y vencimiento, recepción de compras |
+| Repartidor | `f.condori@farmagro.pe` | Ver sus entregas y marcarlas como en camino o entregadas |
+| Cliente | `s.arteaga@gmail.com` | Catálogo, carrito, compra en línea y seguimiento en *Mi cuenta* |
 
-Para trabajar solo con las bases de datos, usa el `compose.yaml` de `database/`. La app móvil queda fuera del compose: se ejecuta con Expo (`cd movil && npm ci && npm start`). El detalle de cada componente está en el README de su carpeta.
+También puedes crear una cuenta de cliente desde **Crear cuenta** en la tienda. Hay más usuarios de cada rol en el seed (`database/mongodb/farmagro_mongodb.js`), todos con la misma contraseña.
+
+### Qué probar
+
+1. Entra como **cliente**, añade productos al carrito y finaliza la compra; luego revisa el pedido en *Mi cuenta*.
+2. Entra como **administrador** y busca ese pedido en *Ventas*; márcalo como pagado y revisa su *Entrega*.
+3. En *Productos → editar*, sube una imagen desde tu ordenador: aparece en la tabla y en la tienda.
+4. Abre *Analytics* para ver los indicadores de ventas, compras, inventario y entregas.
+
+Otras direcciones útiles: `http://localhost:3000/swagger-ui.html` (API funcional) y `http://localhost:3000/docs` (API analítica).
+
+### App móvil
+
+La app móvil no va en el compose: se ejecuta con Expo apuntando a la web del compose, que hace de proxy hacia la API. Con la demo levantada:
+
+```bash
+cd movil
+npm ci
+EXPO_PUBLIC_API_URL=http://localhost:3000/api/v1 npx expo start --web
+```
+
+Se abre en el navegador (activa la vista de móvil de las herramientas de desarrollo para ver el diseño real). Los mismos usuarios de la tabla anterior sirven aquí, y cada rol ve su propia barra de pestañas. Para probarla en un teléfono con Expo Go, cambia `localhost` por la IP de tu ordenador en la red local.
+
+### Detener o reiniciar
+
+- `docker compose down` detiene todo y conserva los datos y las imágenes subidas.
+- `docker compose down -v` borra los volúmenes: la próxima vez arranca de cero con los datos de ejemplo recargados. Si cambias las contraseñas del `.env` después de haber arrancado, necesitas este comando, porque las bases de datos conservan la contraseña con la que se crearon.
+
+Para trabajar solo con las bases de datos, usa el `compose.yaml` de `database/`. El detalle de cada componente está en el README de su carpeta.
+
+## Capturas
+
+**Web: panel de administración y tienda**
+
+| | |
+|---|---|
+| ![Inicio de sesión](docs/capturas/01-login.png) | ![Panel de administración](docs/capturas/02-panel.png) |
+| ![Productos](docs/capturas/03-productos.png) | ![Ventas](docs/capturas/04-ventas.png) |
+| ![Entregas](docs/capturas/05-entregas.png) | ![Analítica](docs/capturas/06-analitica.png) |
+| ![Tienda en línea](docs/capturas/07-tienda.png) | |
+
+**App móvil, una vista por rol**
+
+<p>
+  <img src="docs/capturas/movil-admin-panel.png" width="19%" alt="Administrador: panel" />
+  <img src="docs/capturas/movil-vendedor-nueva-venta.png" width="19%" alt="Vendedor: nueva venta" />
+  <img src="docs/capturas/movil-almacenero-inventario.png" width="19%" alt="Almacenero: inventario" />
+  <img src="docs/capturas/movil-repartidor-entregas.png" width="19%" alt="Repartidor: entregas" />
+  <img src="docs/capturas/movil-cliente-catalogo.png" width="19%" alt="Cliente: catálogo" />
+</p>
 
 ## Mi participación
 
-<!-- COMPLETAR: describe aquí qué partes del proyecto desarrollaste. Ideas:
-- Módulos o pantallas que construiste (web, móvil o ambos)
-- Endpoints, servicios o scripts de base de datos que escribiste
-- Decisiones técnicas en las que participaste
-- Pruebas, Docker o despliegue que tuviste a cargo
--->
+FARMAGRO se construyó en equipo. En este repositorio me encargué de convertirlo en un producto que cualquiera pueda clonar y probar:
 
-_Pendiente de completar._
+- **Integración de punta a punta.** Puse a trabajar juntos los cinco componentes (web, móvil, API funcional, API analítica y las dos bases de datos) y corregí los problemas que solo aparecen al combinarlos: puertos, roles, conexiones a las bases de datos y arranque ordenado de los servicios.
+- **Docker.** Escribí el `docker-compose.yml` que levanta todo con un solo comando, con proxy Nginx hacia ambas APIs, comprobaciones de salud y carga automática de los datos de ejemplo en SQL Server y MongoDB.
+- **Datos de demostración.** Reconstruí el seed de las dos bases, con usuarios ficticios para cada rol y contraseñas válidas, y corregí inconsistencias entre estados y fechas de borrado en compras, ventas y entregas.
+- **Carga de imágenes de producto.** Añadí el endpoint de subida y borrado (validación por contenido, límite de tamaño, reemplazo seguro del archivo anterior), el campo en el panel de administración y su persistencia en un volumen de Docker.
+- **Mejoras de interfaz.** *Mi cuenta* muestra los nombres de los productos en lugar de sus códigos, y la app móvil resuelve las imágenes subidas, muestra las categorías en español y ya no corta importes ni etiquetas.
+- **Calidad.** Integración continua con GitHub Actions para los cuatro componentes (cerca de 1 000 pruebas automatizadas) y pruebas de punta a punta en navegador de todos los roles.
 
 ## Créditos
 
-Proyecto desarrollado en equipo. Los nombres de los integrantes se añadirán con su consentimiento.
+Proyecto desarrollado en equipo por:
+
+- Gregori Ormeño
+- Deybi Payco
+- Erick Ramos ([@PoolRamoss](https://github.com/PoolRamoss))
 
 ## Aviso
 
