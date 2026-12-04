@@ -1268,7 +1268,7 @@ db.suppliers.insertMany([
   "email": "ventas@agricolasol.pe",
   "address": "Calle Lima 45, Imperial",
   "ubigeo_id": 3,
-  "product_categories": ["Pesticides"],
+  "product_categories": ["Insecticides"],
   "certifications": {
     "iso9001": false,
     "senasa_reg": "RS-005"
@@ -1373,7 +1373,7 @@ db.suppliers.insertMany([
   "email": "ventas@quimtia.pe",
   "address": "Av. Argentina 780, Mala",
   "ubigeo_id": 1,
-  "product_categories": ["Correctors"],
+  "product_categories": ["Fertilizers"],
   "certifications": {
     "iso9001": true,
     "senasa_reg": "RS-010"
@@ -1415,7 +1415,7 @@ db.suppliers.insertMany([
   "email": "ventas12@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 112, Lima, Pacarán",
   "ubigeo_id": 12,
-  "product_categories": ["Insecticides", "Pesticides"],
+  "product_categories": ["Insecticides"],
   "certifications": {
   "iso9001": false,
   "senasa_reg": "RS-012"
@@ -1478,7 +1478,7 @@ db.suppliers.insertMany([
   "email": "ventas15@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 115, Lima, Santa Cruz de Flores",
   "ubigeo_id": 15,
-  "product_categories": ["Pesticides", "Biostimulants"],
+  "product_categories": ["Insecticides", "Biostimulants"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-015"
@@ -1520,7 +1520,7 @@ db.suppliers.insertMany([
   "email": "ventas17@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 117, Lima, Lurín",
   "ubigeo_id": 17,
-  "product_categories": ["Nematicides", "Correctors"],
+  "product_categories": ["Nematicides", "Fertilizers"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-017"
@@ -1583,7 +1583,7 @@ db.suppliers.insertMany([
   "email": "ventas20@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 120, Lima, Villa María del Triunfo",
   "ubigeo_id": 20,
-  "product_categories": ["Correctors", "Fertilizers"],
+  "product_categories": ["Fertilizers"],
   "certifications": {
   "iso9001": false,
   "senasa_reg": "RS-020"
@@ -1625,7 +1625,7 @@ db.suppliers.insertMany([
   "email": "ventas22@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 122, Lima, Punta Hermosa",
   "ubigeo_id": 22,
-  "product_categories": ["Insecticides", "Pesticides"],
+  "product_categories": ["Insecticides"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-022"
@@ -1688,7 +1688,7 @@ db.suppliers.insertMany([
   "email": "ventas25@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 125, Lima, Santa María del Mar",
   "ubigeo_id": 25,
-  "product_categories": ["Pesticides", "Biostimulants"],
+  "product_categories": ["Insecticides", "Biostimulants"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-025"
@@ -1730,7 +1730,7 @@ db.suppliers.insertMany([
   "email": "ventas27@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 127, Lima, Barranco",
   "ubigeo_id": 27,
-  "product_categories": ["Nematicides", "Correctors"],
+  "product_categories": ["Nematicides", "Fertilizers"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-027"
@@ -1793,7 +1793,7 @@ db.suppliers.insertMany([
   "email": "ventas30@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 130, Lima, San Borja",
   "ubigeo_id": 30,
-  "product_categories": ["Correctors", "Fertilizers"],
+  "product_categories": ["Fertilizers"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-030"
@@ -1835,7 +1835,7 @@ db.suppliers.insertMany([
   "email": "ventas32@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 132, Lima, Santiago de Surco",
   "ubigeo_id": 32,
-  "product_categories": ["Insecticides", "Pesticides"],
+  "product_categories": ["Insecticides"],
   "certifications": {
   "iso9001": false,
   "senasa_reg": "RS-032"
@@ -1898,7 +1898,7 @@ db.suppliers.insertMany([
   "email": "ventas35@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 135, Lima, Lince",
   "ubigeo_id": 35,
-  "product_categories": ["Pesticides", "Biostimulants"],
+  "product_categories": ["Insecticides", "Biostimulants"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-035"
@@ -1940,7 +1940,7 @@ db.suppliers.insertMany([
   "email": "ventas37@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 137, Lima, Pueblo Libre",
   "ubigeo_id": 37,
-  "product_categories": ["Nematicides", "Correctors"],
+  "product_categories": ["Nematicides", "Fertilizers"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-037"
@@ -2003,7 +2003,7 @@ db.suppliers.insertMany([
   "email": "ventas40@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 140, Lima, Rímac",
   "ubigeo_id": 40,
-  "product_categories": ["Correctors", "Fertilizers"],
+  "product_categories": ["Fertilizers"],
   "certifications": {
   "iso9001": false,
   "senasa_reg": "RS-040"
@@ -2045,7 +2045,7 @@ db.suppliers.insertMany([
   "email": "ventas42@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 142, Lima, Los Olivos",
   "ubigeo_id": 42,
-  "product_categories": ["Insecticides", "Pesticides"],
+  "product_categories": ["Insecticides"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-042"
@@ -2108,7 +2108,7 @@ db.suppliers.insertMany([
   "email": "ventas45@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 145, Lima, Carabayllo",
   "ubigeo_id": 45,
-  "product_categories": ["Pesticides", "Biostimulants"],
+  "product_categories": ["Insecticides", "Biostimulants"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-045"
@@ -2150,7 +2150,7 @@ db.suppliers.insertMany([
   "email": "ventas47@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 147, Lima, Santa Rosa",
   "ubigeo_id": 47,
-  "product_categories": ["Nematicides", "Correctors"],
+  "product_categories": ["Nematicides", "Fertilizers"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-047"
@@ -2213,7 +2213,7 @@ db.suppliers.insertMany([
   "email": "ventas50@proveedoresfarmagro.pe",
   "address": "Av. Agrícola 150, Lima, Lurigancho-Chosica",
   "ubigeo_id": 50,
-  "product_categories": ["Correctors", "Fertilizers"],
+  "product_categories": ["Fertilizers"],
   "certifications": {
   "iso9001": true,
   "senasa_reg": "RS-050"
@@ -2482,7 +2482,7 @@ db.products.insertMany([
   "active_ingredient": "Chlorpyrifos 48%",
   "toxicity_level": "I",
   "requires_license": true,
-  "categories": ["Pesticides", "Insecticides"],
+  "categories": ["Insecticides"],
   "image_url": null,
   "technical_specs": {
       "dose_per_ha": "1.5L",
@@ -2786,7 +2786,7 @@ db.products.insertMany([
   "active_ingredient": "ZnSO4 21%",
   "toxicity_level": "IV",
   "requires_license": false,
-  "categories": ["Correctors"],
+  "categories": ["Fertilizers"],
   "image_url": null,
   "technical_specs": {
       "dose_per_ha": "5kg",
@@ -3274,11 +3274,11 @@ db.products.insertMany([
   "name": "Malathion 57",
   "brand": "Bayer",
   "health_registration": "SENASA-019",
-  "description": "Pesticides product for integrated crop management",
+  "description": "Insecticides product for integrated crop management",
   "active_ingredient": "Malathion 57%",
   "toxicity_level": "II",
   "requires_license": true,
-  "categories": ["Pesticides"],
+  "categories": ["Insecticides"],
   "image_url": null,
   "technical_specs": {
   "dose_per_ha": "5L",
@@ -3328,11 +3328,11 @@ db.products.insertMany([
   "name": "Fipronil 5",
   "brand": "BASF",
   "health_registration": "SENASA-020",
-  "description": "Pesticides product for integrated crop management",
+  "description": "Insecticides product for integrated crop management",
   "active_ingredient": "Fipronil 5%",
   "toxicity_level": "II",
   "requires_license": true,
-  "categories": ["Pesticides"],
+  "categories": ["Insecticides"],
   "image_url": null,
   "technical_specs": {
   "dose_per_ha": "1L",
@@ -3706,11 +3706,11 @@ db.products.insertMany([
   "name": "Boron 11",
   "brand": "Quimtia",
   "health_registration": "SENASA-027",
-  "description": "Correctors product for integrated crop management",
+  "description": "Fertilizers product for integrated crop management",
   "active_ingredient": "Boron 11%",
   "toxicity_level": "IV",
   "requires_license": false,
-  "categories": ["Correctors"],
+  "categories": ["Fertilizers"],
   "image_url": null,
   "technical_specs": {
   "dose_per_ha": "3L",
@@ -3760,11 +3760,11 @@ db.products.insertMany([
   "name": "Magnesium Sulfate",
   "brand": "Quimtia",
   "health_registration": null,
-  "description": "Correctors product for integrated crop management",
+  "description": "Fertilizers product for integrated crop management",
   "active_ingredient": "MgSO4 16%",
   "toxicity_level": "IV",
   "requires_license": false,
-  "categories": ["Correctors"],
+  "categories": ["Fertilizers"],
   "image_url": null,
   "technical_specs": {
   "dose_per_ha": "4L",
@@ -4462,11 +4462,11 @@ db.products.insertMany([
   "name": "Zinc EDTA 14",
   "brand": "Quimtia",
   "health_registration": "SENASA-041",
-  "description": "Correctors product for integrated crop management",
+  "description": "Fertilizers product for integrated crop management",
   "active_ingredient": "Zn EDTA 14%",
   "toxicity_level": "IV",
   "requires_license": false,
-  "categories": ["Correctors"],
+  "categories": ["Fertilizers"],
   "image_url": null,
   "technical_specs": {
   "dose_per_ha": "2L",
