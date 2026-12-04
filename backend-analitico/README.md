@@ -4,7 +4,7 @@ API de solo lectura que calcula indicadores y reportes de negocio combinando Mon
 
 ## Tecnologías
 
-- Python · Flask 3 · Gunicorn
+- Python 3.12 · Flask 3 · Gunicorn
 - Pandas para el cálculo de indicadores
 - PyMongo y pymssql
 - Swagger UI con Flasgger y métricas con prometheus-client
@@ -24,6 +24,10 @@ app/
 └── utils/
 tests/              Pruebas unitarias
 ```
+
+## Requisitos
+
+Requiere **Python 3.12**. Con versiones más recientes, como la 3.14, `pandas` se cierra con un error de segmentación y `pymssql` no llega a compilar. La imagen Docker ya usa 3.12.
 
 ## Configuración
 
