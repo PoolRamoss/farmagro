@@ -1,3 +1,4 @@
+import { getCategoryLabel } from '@/constants/labels';
 import React, { useCallback, useMemo, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
@@ -28,7 +29,7 @@ export default function CustomerCatalogScreen() {
   const categoryOptions = useMemo<ChipOption<string>[]>(
     () => [
       { value: ALL_CATEGORIES, label: 'Todas' },
-      ...Array.from(new Set(products.flatMap((product) => product.categories))).map((name) => ({ value: name, label: name })),
+      ...Array.from(new Set(products.flatMap((product) => product.categories))).map((name) => ({ value: name, label: getCategoryLabel(name) })),
     ],
     [products],
   );

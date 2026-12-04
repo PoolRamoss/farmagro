@@ -1,3 +1,4 @@
+import { resolveImageUrl, toStoredImageUrl } from '@/utils/image-url';
 import {
   TOXICITY_LEVELS,
   type Batch,
@@ -70,7 +71,7 @@ export function toProduct(record: UnknownRecord): Product | null {
     toxicityLevel: readEnum(record, 'toxicityLevel', TOXICITY_LEVELS),
     requiresLicense: readBoolean(record, 'requiresLicense'),
     categories: readStringArray(record, 'categories'),
-    imageUrl: readOptionalString(record, 'imageUrl'),
+    imageUrl: resolveImageUrl(readOptionalString(record, 'imageUrl')),
     price: readOptionalNumber(record, 'price'),
     active: readBoolean(record, 'status', true),
     presentations: presentationRecords.map(toPresentation).filter((item): item is Presentation => item !== null),
@@ -134,7 +135,7 @@ export function toProductRequest(values: ProductFormValues, existing?: Product):
     toxicityLevel: values.toxicityLevel,
     requiresLicense: values.requiresLicense,
     categories: values.categories,
-    imageUrl: optionalText(values.imageUrl),
+    imageUrl: toStoredImageUrl(optionalText(values.imageUrl)),
     price: values.price.trim() ? Number(values.price.trim()) : undefined,
     presentations: existing?.presentationRecords,
   };

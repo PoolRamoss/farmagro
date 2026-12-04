@@ -61,7 +61,7 @@ export const SHADOW = {
 };
 
 /** Height of the bottom tab bar shared by every role layout. */
-export const TAB_BAR_HEIGHT = 64;
+export const TAB_BAR_HEIGHT = 72;
 
 /** Bottom padding that keeps the last list item above the tab bar. */
 export const LIST_BOTTOM_PADDING = TAB_BAR_HEIGHT + SPACING.lg;

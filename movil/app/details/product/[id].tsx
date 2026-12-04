@@ -13,8 +13,8 @@ import {
   StatusBadge,
 } from '@/components/common';
 import { COLORS, TOXICITY_COLORS } from '@/constants/colors';
-import { ACTIVE_STATUS_LABELS, TOXICITY_LABELS } from '@/constants/labels';
 import { DETAIL_EDIT_ROLES, DETAIL_ID_PATTERNS, DETAIL_ROUTE_ROLES, ROLE_HOME_ROUTES } from '@/constants/routes';
+import { ACTIVE_STATUS_LABELS, TOXICITY_LABELS, getCategoryLabel } from '@/constants/labels';
 import { FONT_SIZE, FONT_WEIGHT, RADIUS, SPACING } from '@/constants/theme';
 import { ProductForm } from '@/features/products/components/product-form';
 import { useProduct } from '@/features/products/hooks/use-product';
@@ -92,7 +92,7 @@ export default function ProductDetailScreen() {
             <InfoRow icon="information-circle-outline" label="Descripción" value={product.description} />
             <InfoRow icon="flask-outline" label="Principio activo" value={product.activeIngredient} />
             <InfoRow icon="document-text-outline" label="Registro sanitario" value={product.sanitaryRegistration} />
-            <InfoRow icon="pricetags-outline" label="Categorías" value={product.categories.join(', ')} />
+            <InfoRow icon="pricetags-outline" label="Categorías" value={product.categories.map(getCategoryLabel).join(', ')} />
             {product.toxicityLevel ? (
               <InfoRow icon="warning-outline" label="Toxicidad" value={TOXICITY_LABELS[product.toxicityLevel]} iconColor={TOXICITY_COLORS[product.toxicityLevel]} />
             ) : null}
