@@ -11,8 +11,9 @@ import { useAuthStore } from '../../auth/store/authStore';
 import type { AuthUser } from '../../auth/types/auth.types';
 import { getChannelLabel, getPaymentMethodLabel } from '../../sales/constants/saleOptions';
 import { useCustomerOrders } from '../hooks/useCustomerOrders';
+import { useProductNames } from '../hooks/useProductNames';
 import { readCheckoutNavigationState } from '../utils/checkout';
-import { canCustomerCancel } from '../utils/orders';
+import { canCustomerCancel, describeOrderItems } from '../utils/orders';
 import styles from './AccountPage.module.css';
 
 type AccountTab = 'orders' | 'profile';
@@ -33,6 +34,7 @@ function CustomerAccount({ user }: { user: AuthUser }) {
   const { placedOrder } = readCheckoutNavigationState(location.state);
   const [activeTab, setActiveTab] = useState<AccountTab>('orders');
   const { orders, cancelOrder, isCancelling, cancelError, cancelNotice } = useCustomerOrders(user.id);
+  const { productName, isLoading: productNamesLoading } = useProductNames();
 
   const renderOrders = () => {
     if (orders.status === 'loading') return <div className={styles.stateMessage} role="status">Cargando tus pedidos...</div>;
@@ -65,8 +67,8 @@ function CustomerAccount({ user }: { user: AuthUser }) {
         </div>
         <div className={styles.orderMeta}>
           Canal: {getChannelLabel(order.salesChannel)} · Pago: {getPaymentMethodLabel(order.paymentMethod)}
-          {order.details.length > 0 && (
-            <div>Ítems: {order.details.map((detail) => `${detail.mongoIdProduct} (${detail.quantity})`).join(', ')}</div>
+          {order.details.length > 0 && !productNamesLoading && (
+            <div>Productos: {describeOrderItems(order.details, productName)}</div>
           )}
         </div>
         {delivery && (
