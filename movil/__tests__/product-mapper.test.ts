@@ -82,3 +82,14 @@ describe('validateProductForm', () => {
     expect(errors.name).toBeUndefined();
   });
 });
+
+describe('uploaded product picture', () => {
+  it('reads an uploaded picture as a full address and saves it back as the stored path', () => {
+    const product = toProduct({ ...PRODUCT_RECORD, imageUrl: '/uploads/products/PRD001-a.png' });
+
+    expect(product?.imageUrl).toMatch(/^https?:\/\/.+\/uploads\/products\/PRD001-a\.png$/);
+    const values = { ...EMPTY_PRODUCT_FORM, name: 'Glyphosate 480', imageUrl: product?.imageUrl ?? '' };
+    expect(validateProductForm(values).imageUrl).toBeUndefined();
+    expect(toProductRequest(values).imageUrl).toBe('/uploads/products/PRD001-a.png');
+  });
+});

@@ -11,6 +11,16 @@ interface SummaryCardProps {
   value: string;
 }
 
+const LONG_VALUE_LENGTH = 9;
+
+/**
+ * Size of the figure for its length. `adjustsFontSizeToFit` only exists on the phone, so on the web a long amount such
+ * as "S/ 18195.37" was cut with "…"; choosing the size from the text works the same on every platform.
+ */
+export function summaryValueFontSize(value: string): number {
+  return value.length > LONG_VALUE_LENGTH ? FONT_SIZE.md : FONT_SIZE.xl;
+}
+
 /**
  * Compact metric tile that adapts to the screen width. Inside a `flexWrap: 'wrap'` row each tile starts at 96 dp
  * (`flexBasis`) and grows to fill the line (`flexGrow`): three per row on a 360 dp phone, more on a tablet or the web.
@@ -20,7 +30,7 @@ export function SummaryCard({ icon, color, label, value }: SummaryCardProps) {
   return (
     <View style={[styles.card, { borderLeftColor: color }]} accessible accessibilityLabel={`${label}: ${value}`}>
       <Ionicons name={icon} size={18} color={color} />
-      <Text style={styles.value} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={[styles.value, { fontSize: summaryValueFontSize(value) }]} numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </Text>
       <Text style={styles.label} numberOfLines={2}>

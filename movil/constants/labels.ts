@@ -67,3 +67,20 @@ export const TOXICITY_LABELS: Record<ToxicityLevel, string> = {
 };
 
 export const ACTIVE_STATUS_LABELS = { active: 'Activo', inactive: 'Inactivo' } as const;
+
+// Product categories reach the app as the English names the backend stores; people read them in Spanish.
+export const PRODUCT_CATEGORY_LABELS: Record<string, string> = {
+  Herbicides: 'Herbicidas',
+  Insecticides: 'Insecticidas',
+  Fungicides: 'Fungicidas',
+  Fertilizers: 'Fertilizantes',
+  Acaricides: 'Acaricidas',
+  Nematicides: 'Nematicidas',
+  Rodenticides: 'Rodenticidas',
+  Biostimulants: 'Bioestimulantes',
+};
+
+/** Spanish name of a category; a category the app does not know is shown as it came. */
+export function getCategoryLabel(category: string): string {
+  return PRODUCT_CATEGORY_LABELS[category] ?? category;
+}

@@ -12,8 +12,8 @@ import {
   StatusBadge,
 } from '@/components/common';
 import { COLORS } from '@/constants/colors';
-import { ACTIVE_STATUS_LABELS } from '@/constants/labels';
 import { DETAIL_EDIT_ROLES, DETAIL_ID_PATTERNS, DETAIL_ROUTE_ROLES, ROLE_HOME_ROUTES } from '@/constants/routes';
+import { ACTIVE_STATUS_LABELS, getCategoryLabel } from '@/constants/labels';
 import { FONT_SIZE, FONT_WEIGHT, RADIUS, SPACING } from '@/constants/theme';
 import { SupplierContactActions } from '@/features/suppliers/components/supplier-contact-actions';
 import { SupplierForm } from '@/features/suppliers/components/supplier-form';
@@ -77,7 +77,7 @@ export default function SupplierDetailScreen() {
             <InfoRow icon="mail-outline" label="Correo" value={supplier.email} />
             <InfoRow icon="location-outline" label="Dirección" value={supplier.address} />
             <InfoRow icon="map-outline" label="Ubigeo" value={supplier.ubigeoId ? String(supplier.ubigeoId) : undefined} />
-            <InfoRow icon="pricetags-outline" label="Categorías" value={supplier.productCategories.join(', ')} />
+            <InfoRow icon="pricetags-outline" label="Categorías" value={supplier.productCategories.map(getCategoryLabel).join(', ')} />
           </InfoCard>
 
           <SupplierContactActions supplier={supplier} />

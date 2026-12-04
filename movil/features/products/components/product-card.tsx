@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { IconButton } from '@/components/common/icon-button';
 import { StatusBadge } from '@/components/common/status-badge';
 import { COLORS, TOXICITY_COLORS, withAlpha } from '@/constants/colors';
-import { ACTIVE_STATUS_LABELS } from '@/constants/labels';
+import { ACTIVE_STATUS_LABELS, getCategoryLabel } from '@/constants/labels';
 import { FONT_SIZE, FONT_WEIGHT, RADIUS, SHADOW, SPACING } from '@/constants/theme';
 import { getProductPrice } from '@/services/mappers/product.mapper';
 import type { Product } from '@/types/product.types';
@@ -54,7 +54,7 @@ export function ProductCard({ product, onPress, onEdit, onToggleStatus }: Produc
           </View>
           {product.categories.length > 0 ? (
             <Text style={styles.categories} numberOfLines={1}>
-              {product.categories.slice(0, VISIBLE_CATEGORIES).join(' · ')}
+              {product.categories.slice(0, VISIBLE_CATEGORIES).map(getCategoryLabel).join(' · ')}
               {hiddenCategories > 0 ? ` +${hiddenCategories}` : ''}
             </Text>
           ) : null}
