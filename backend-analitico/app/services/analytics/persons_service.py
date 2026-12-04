@@ -1,6 +1,6 @@
 """
 Persons analytics service — business logic for the persons domain.
-Source: MongoDB Atlas (collection: person).
+Source: MongoDB (collection: person).
 """
 import math
 

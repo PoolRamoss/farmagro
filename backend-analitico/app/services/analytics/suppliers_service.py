@@ -1,6 +1,6 @@
 """
 Suppliers analytics service — business logic for the suppliers domain.
-Source: MongoDB Atlas (collection: suppliers).
+Source: MongoDB (collection: suppliers).
 """
 import pandas as pd
 

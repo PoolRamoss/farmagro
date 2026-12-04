@@ -1,5 +1,5 @@
 """
-Product repository — MongoDB Atlas.
+Product repository — MongoDB.
 Collection: products.
 Queries only: every function is a find() that returns documents, and the products
 service, product_rules and lot_rules group, count and calculate.

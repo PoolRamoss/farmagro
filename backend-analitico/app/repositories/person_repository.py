@@ -1,5 +1,5 @@
 """
-Person repository — MongoDB Atlas.
+Person repository — MongoDB.
 Collection: person.
 Queries only: find() returns the documents, and the persons service does every count.
 """

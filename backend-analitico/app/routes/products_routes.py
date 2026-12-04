@@ -1,5 +1,5 @@
 """
-Products routes — MongoDB Atlas (6 indicators).
+Products routes — MongoDB (6 indicators).
 Prefix: /api/v1/analytics/products
 
 Each handler takes its OpenAPI spec from @swag_from. Its docstring ends with a bare '---'

@@ -1,6 +1,6 @@
 """
 Products analytics service — business logic for the products domain.
-Source: MongoDB Atlas (collection: products).
+Source: MongoDB (collection: products).
 """
 from datetime import datetime, timezone
 
